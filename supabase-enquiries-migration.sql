@@ -17,7 +17,7 @@ create table if not exists public.enquiries (
   ref text not null default 'GC-' || lpad(nextval('public.enquiries_ref_seq')::text, 4, '0'),
   name text not null,
   phone text not null,
-  email text,
+  email text not null,
   location text,
   service text not null,
   property_type text,
@@ -100,6 +100,20 @@ begin
   if not exists (select 1 from pg_constraint where conname = 'enquiries_email_shape') then
     alter table public.enquiries add constraint enquiries_email_shape
       check (email is null or email ~* '^[^@[:space:]]+@[^@[:space:]]+\.[^@[:space:]]{2,}$') not valid;
+  end if;
+  -- Email is compulsory for every new enquiry. Three pre-existing legacy
+  -- records are explicitly exempt by primary key so they remain intact and
+  -- remain editable through the owner dashboard. No other row can omit email.
+  if not exists (select 1 from pg_constraint where conname = 'enquiries_email_required') then
+    alter table public.enquiries add constraint enquiries_email_required
+      check (
+        email is not null
+        or id in (
+          'fc820eab-297a-43c8-8a9f-9de9b6bcd75c'::uuid,
+          '515f2de0-66ea-4762-8d63-7341e3083a75'::uuid,
+          'd79845bd-5abe-4fcb-9ceb-895dedbeae9a'::uuid
+        )
+      ) not valid;
   end if;
 end $$;
 

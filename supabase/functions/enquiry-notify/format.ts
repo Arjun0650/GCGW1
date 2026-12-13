@@ -21,7 +21,7 @@ export type FieldErrors = Record<string, string>;
 export type Enquiry = {
   name: string;
   phone: string;
-  email: string | null;
+  email: string;
   location: string | null;
   service: string;
   property_type: string | null;
@@ -91,6 +91,20 @@ export function istStamp(value: string | Date): string {
   return Number.isNaN(date.getTime()) ? '' : istDateParts(date).stamp;
 }
 
+/** Separate IST date and time for the submission-information section. */
+export function istDateTime(value: string | Date): { date: string; time: string } {
+  const instant = value instanceof Date ? value : new Date(value);
+  if (Number.isNaN(instant.getTime())) return { date: '', time: '' };
+  return {
+    date: new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit'
+    }).format(instant),
+    time: `${new Intl.DateTimeFormat('en-IN', {
+      timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true
+    }).format(instant)} IST`
+  };
+}
+
 export function validateEnquiry(raw: Record<string, unknown>, now: Date = new Date()): {
   ok: boolean;
   errors: FieldErrors;
@@ -111,8 +125,10 @@ export function validateEnquiry(raw: Record<string, unknown>, now: Date = new Da
   const today = istDateParts(now).iso;
 
   if (name.length < 2) errors.name = 'Enter your name.';
-  if (!phone) errors.phone = 'Enter a 10-digit Indian mobile number.';
-  if (emailText && !isValidEmail(emailText)) errors.email = 'Check the email address or leave it blank.';
+  if (!phone) errors.phone = 'Enter a valid 10-digit Indian mobile number (optional +91 code).';
+  // Email is mandatory. Trim happens in cleanText; whitespace-only fails here.
+  if (!emailText) errors.email = 'Enter your email address.';
+  else if (!isValidEmail(emailText)) errors.email = 'Enter a valid email address.';
   if (!SERVICES.includes(service)) errors.service = 'Choose the service you need.';
   if (message.length < 10) errors.message = 'Add at least 10 characters about the work.';
   if (property && !PROPERTY_TYPES.includes(property)) errors.property_type = 'Choose a property type.';
@@ -139,7 +155,7 @@ export function validateEnquiry(raw: Record<string, unknown>, now: Date = new Da
     value: {
       name,
       phone,
-      email: emailText || null,
+      email: emailText,
       location: location || null,
       service,
       property_type: property || null,
@@ -162,95 +178,151 @@ function multiline(value: string): string {
 }
 
 export function buildEmail(enquiry: Enquiry, meta: Meta): { subject: string; html: string; text: string } {
-  const location = enquiry.location || 'not given';
-  const property = enquiry.property_type || 'not given';
-  const preferred = enquiry.preferred_date || 'Any';
-  const email = enquiry.email || 'not given';
+  const location = enquiry.location || 'Not specified';
+  const property = enquiry.property_type || 'Not specified';
+  const preferred = enquiry.preferred_date || 'Not specified';
   const received = istStamp(meta.createdAt);
-  const source = enquiry.source_page || '/';
-  const subject = `New site inspection request: ${enquiry.name}, ${location} (${enquiry.service})`;
+  const submitted = istDateTime(meta.createdAt);
+  const subject = `New Site Inspection Enquiry – ${enquiry.name} – ${location}`;
 
-  const rows: Array<[string, string]> = [
-    ['Ref', meta.ref],
-    ['Received', received],
-    ['Name', enquiry.name],
-    ['Phone', displayPhone(enquiry.phone)],
-    ['Email', email],
-    ['Project location', location],
-    ['Service needed', enquiry.service],
-    ['Property type', property],
-    ['Preferred inspection date', preferred]
-  ];
+  const row = (label: string, value: string, href?: string): string => {
+    const cell = href
+      ? `<a href="${escapeHtml(href)}" style="color:#9c3b2e">${escapeHtml(value)}</a>`
+      : escapeHtml(value);
+    return `    <tr><td style="padding:5px 22px 5px 0;color:#5c6164;white-space:nowrap;vertical-align:top">${escapeHtml(label)}</td><td style="vertical-align:top">${cell}</td></tr>`;
+  };
+  const heading = (title: string): string =>
+    `<h2 style="font-family:Arial,Helvetica,sans-serif;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:#9c3b2e;margin:24px 0 10px">${escapeHtml(title)}</h2>`;
+  const table = (rows: string): string =>
+    `<table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse;width:100%">\n${rows}\n  </table>`;
+
+  const customerRows = [
+    row('Name', enquiry.name),
+    row('Phone', displayPhone(enquiry.phone), `tel:${enquiry.phone}`),
+    row('Email', enquiry.email, `mailto:${enquiry.email}`),
+    row('Project Location', location),
+    row('Property Type', property)
+  ].join('\n');
+  const projectRows = [
+    row('Service Required', enquiry.service),
+    row('Preferred Inspection Date', preferred)
+  ].join('\n');
+  const submissionRows = [
+    row('Enquiry Reference', meta.ref),
+    row('Submission Date', submitted.date),
+    row('Submission Time', submitted.time)
+  ].join('\n');
 
   const text = [
-    'New Site Inspection Request',
-    `Ref: ${meta.ref}   Received: ${received}`,
+    'GCGW – GOPAL CHAVAN GUNITING WORK',
+    '',
+    'NEW SITE INSPECTION ENQUIRY',
+    '',
+    'CUSTOMER INFORMATION',
+    '',
     `Name: ${enquiry.name}`,
-    `Phone: ${displayPhone(enquiry.phone)} (tap to call)`,
-    `Email: ${email}`,
-    `Project location: ${location}`,
-    `Service needed: ${enquiry.service}`,
-    `Property type: ${property}`,
-    `Preferred inspection date: ${preferred}`,
-    `Requirement: ${enquiry.message}`,
-    `Source: Website - ${source} (${enquiry.device})`
+    `Phone: ${displayPhone(enquiry.phone)}`,
+    `Email: ${enquiry.email}`,
+    `Project Location: ${location}`,
+    `Property Type: ${property}`,
+    '',
+    'PROJECT DETAILS',
+    '',
+    `Service Required: ${enquiry.service}`,
+    '',
+    `Preferred Inspection Date: ${preferred}`,
+    '',
+    'REQUIREMENT DESCRIPTION',
+    '',
+    enquiry.message,
+    '',
+    'SUBMISSION INFORMATION',
+    '',
+    `Enquiry Reference: ${meta.ref}`,
+    `Submission Date: ${submitted.date}`,
+    `Submission Time: ${submitted.time}`,
+    '',
+    'ACTION REQUIRED',
+    '',
+    'Please review the enquiry and contact the customer to arrange the site inspection.'
   ].join('\n');
 
   const html = `<div style="font-family:Helvetica,Arial,sans-serif;font-size:15px;line-height:1.6;color:#26282b;max-width:640px">
-  <h1 style="font-family:Arial,Helvetica,sans-serif;font-size:18px;margin:0 0 14px">New Site Inspection Request</h1>
-  <p style="margin:0 0 14px"><strong>Ref:</strong> ${escapeHtml(meta.ref)} &nbsp;&nbsp; <strong>Received:</strong> ${escapeHtml(received)}</p>
-  <table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:0 0 16px">
-${rows.map(([label, value]) => {
-    let cell = escapeHtml(value);
-    if (label === 'Phone') cell = `<a href="tel:${escapeHtml(enquiry.phone)}" style="color:#9c3b2e">${escapeHtml(value)}</a> (tap to call)`;
-    if (label === 'Email' && enquiry.email) cell = `<a href="mailto:${escapeHtml(enquiry.email)}" style="color:#9c3b2e">${escapeHtml(value)}</a>`;
-    return `    <tr><td style="padding:3px 18px 3px 0;color:#5c6164;white-space:nowrap">${escapeHtml(label)}</td><td>${cell}</td></tr>`;
-  }).join('\n')}
-  </table>
-  <p style="margin:0 0 16px"><strong>Requirement:</strong><br>${multiline(enquiry.message)}</p>
-  <p style="margin:0;color:#5c6164">Source: Website - ${escapeHtml(source)} (${escapeHtml(enquiry.device)})</p>
+  <p style="font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:#5c6164;margin:0 0 4px">GCGW – GOPAL CHAVAN GUNITING WORK</p>
+  <h1 style="font-family:Arial,Helvetica,sans-serif;font-size:20px;line-height:1.3;margin:0 0 18px">NEW SITE INSPECTION ENQUIRY</h1>
+  <p style="margin:0 0 8px">A new site inspection enquiry has been received from the GCGW website.</p>
+  ${heading('CUSTOMER INFORMATION')}
+  ${table(customerRows)}
+  ${heading('PROJECT DETAILS')}
+  ${table(projectRows)}
+  <p style="margin:16px 0 6px;font-weight:700">REQUIREMENT DESCRIPTION</p>
+  <div style="padding:12px 14px;background:#f5f4f0;border-left:3px solid #9c3b2e;white-space:pre-wrap">${multiline(enquiry.message)}</div>
+  ${heading('SUBMISSION INFORMATION')}
+  ${table(submissionRows)}
+  ${heading('ACTION REQUIRED')}
+  <p style="margin:0;padding:12px 14px;background:#f5f4f0">Please review the enquiry and contact the customer to arrange the site inspection.</p>
+  <p style="margin:22px 0 0;color:#7b8083;font-size:12px">Gopal Chavan Guniting Work (GCGW) · +91 93985 77232</p>
 </div>`;
 
   return { subject, html, text };
 }
 
-/** Meta template parameters, in the order the approved template expects them. */
+/**
+ * Meta template parameters, in the exact order of the approved template body
+ * documented in README.md (WHATSAPP_TEMPLATE). The Cloud API cannot send free
+ * text outside the 24-hour customer-service window, so the approved template
+ * supplies all static headings and {{1}}..{{10}} supply the enquiry values.
+ */
 export function buildWhatsApp(enquiry: Enquiry, meta: Meta): {
   params: string[];
   fallbackText: string;
   replyUrl: string;
 } {
-  const location = enquiry.location || 'not given';
-  const property = enquiry.property_type || 'not given';
-  const preferred = enquiry.preferred_date || 'Any';
+  const location = enquiry.location || 'Not specified';
+  const property = enquiry.property_type || 'Not specified';
+  const preferred = enquiry.preferred_date || 'Not specified';
   const received = istStamp(meta.createdAt);
   const replyUrl = `https://wa.me/${enquiry.phone.replace(/\D/g, '')}`;
 
   const params = [
-    meta.ref,
-    enquiry.name,
-    displayPhone(enquiry.phone),
-    location,
-    enquiry.service,
-    property,
-    preferred,
-    truncate(enquiry.message.replace(/\s+/g, ' '), 300),
-    received,
-    replyUrl
+    enquiry.name,                                       // {{1}}
+    displayPhone(enquiry.phone),                        // {{2}}
+    enquiry.email,                                      // {{3}}
+    location,                                           // {{4}}
+    property,                                           // {{5}}
+    enquiry.service,                                    // {{6}}
+    preferred,                                          // {{7}}
+    truncate(enquiry.message.replace(/\s+/g, ' '), 300), // {{8}}
+    meta.ref,                                           // {{9}}
+    received                                            // {{10}}
   ].map(value => value.replace(/[\u0000-\u001F\u007F]/g, ' ').trim());
 
+  // Used only by the visitor's optional manual "Open WhatsApp draft" link.
+  // This is a draft in a chat, never a claim that a notification was delivered.
   const fallbackText = [
-    '*New Site Inspection Request*',
-    `Ref: ${meta.ref}`,
-    `*Name:* ${enquiry.name}`,
-    `*Phone:* ${displayPhone(enquiry.phone)}`,
-    `*Location:* ${location}`,
-    `*Service:* ${enquiry.service}`,
-    `*Property:* ${property}`,
-    `*Preferred date:* ${preferred}`,
-    `*Requirement:* ${enquiry.message}`,
-    `Received: ${received}`,
-    `Reply: ${replyUrl}`
+    'GCGW – NEW SITE INSPECTION ENQUIRY',
+    '',
+    'CUSTOMER INFORMATION',
+    '',
+    `Name: ${enquiry.name}`,
+    `Phone: ${displayPhone(enquiry.phone)}`,
+    `Email: ${enquiry.email}`,
+    '',
+    'PROJECT DETAILS',
+    '',
+    `Location: ${location}`,
+    `Property Type: ${property}`,
+    `Service Required: ${enquiry.service}`,
+    `Preferred Inspection Date: ${preferred}`,
+    '',
+    'REQUIREMENT',
+    '',
+    enquiry.message,
+    '',
+    `Enquiry Reference: ${meta.ref}`,
+    `Submission Date: ${istDateTime(meta.createdAt).date}`,
+    '',
+    'Please review this enquiry and contact the customer.'
   ].join('\n');
 
   return { params, fallbackText, replyUrl };

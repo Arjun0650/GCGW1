@@ -245,11 +245,26 @@ body.keyboard-open .mobile-cta { display: none !important; }
   letter-spacing: 0;
   line-height: 1.45;
   text-transform: none;
+  white-space: pre-line;
 }
 .enquiry-form .form-status.error { color: var(--error-dark); }
 .enquiry-form .form-status.success { color: #9ed6a6; }
 .enquiry-form .inquiry-actions { margin-top: 2px; }
 .enquiry-form .inquiry-actions .btn { min-height: 48px; }
+.enquiry-form .btn:disabled { opacity: .65; cursor: progress; }
+.enquiry-form .btn.is-sending::before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: enquiry-spin .7s linear infinite;
+}
+@keyframes enquiry-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .enquiry-form .btn.is-sending::before { animation: none; }
+}
 .enquiry-form input[type="date"] { color-scheme: dark; }
 .enquiry-form .whatsapp-fallback[hidden] { display: none; }
 #inquiry-dialog .enquiry-form input[type="date"] { color-scheme: light; }
