@@ -61,7 +61,7 @@ async function directContent() {
 function localOwnerContent() { try { const saved = JSON.parse(localStorage.getItem(localContentKey) || '{}'); return { projects: saved.projects || [], media: saved.media || [], team: saved.team || [] }; } catch { return { projects: [], media: [], team: [] }; } }
 function mergeItems(items, additions) { return [...items, ...additions.filter(item => !items.some(existing => String(existing.id) === String(item.id)))]; }
 function mergeTeamMembers(...lists) { const names = new Set(); return lists.flat().filter(member => { const name = String(member?.name || '').trim().toLowerCase(); if (!name || names.has(name)) return false; names.add(name); return true; }); }
-const coverWidths = { 'andhra-pradesh': 1280, 'karnataka': 736, 'mumbai': 899, 'navi-mumbai': 1280, 'odisha': 1204, 'pune': 720, 'telangana': 1280 };
+const coverWidths = { 'andhra-pradesh': 1280, 'karnataka': 736, 'mumbai': 1280, 'navi-mumbai': 1280, 'odisha': 1280, 'pune': 1280, 'telangana': 1280 };
 const card = (project, index = 0) => { const title = locationName(project), key = slug(title), catalog = galleryCatalog[key] || {}, cover = project.image_url || catalog.cover || ''; if (!cover) return ''; const fullCover = cover === catalog.cover ? catalog.cover.replace('-thumb.webp', '.webp') : ''; const fullWidth = fullCover ? coverWidths[key] : 0; const srcset = fullWidth ? ` srcset="${esc(cover)} 480w, ${esc(fullCover)} ${fullWidth}w" sizes="${index === 0 ? '(max-width: 640px) 85vw, (max-width: 960px) 94vw, calc(100vw - 112px)' : '(max-width: 640px) 85vw, (max-width: 960px) 46vw, 300px'}"` : ''; const items = mediaFor(project.id).length || (catalog.photos || 0) + (catalog.videos || 0); const caption = `<span class="slide-caption" aria-hidden="true"><span class="slide-state">${esc(stateFor(title))}</span><span class="slide-sub">Project gallery${items ? ` · ${items} item${items === 1 ? '' : 's'}` : ''}</span></span>`; const image = `<button class="location-cover" type="button" data-gallery="${esc(project.id)}" aria-label="Open ${esc(title)} gallery"><img src="${esc(cover)}"${srcset} alt="${esc(title)} project work" loading="${index === 0 ? 'eager' : 'lazy'}" decoding="async" width="480" height="360">${caption}</button>`; return `<article class="project-card location-card">${image}<div class="project-body"><span class="project-meta">Project location</span><h3>${esc(title)}</h3><button class="view-gallery" type="button" data-gallery="${esc(project.id)}">View gallery <span aria-hidden="true">→</span></button></div></article>`; };
 const exploreProjectsCard = () => '<article class="project-card more-project-card"><div class="project-more-visual" aria-hidden="true"><span>Across India</span></div><div class="project-body"><span class="project-meta">Our reach</span><h3>More project locations</h3><button class="view-gallery more-project-button" type="button" data-open-project-list onclick="event.preventDefault();event.stopPropagation();gcgwOpenDialog(\'project-list-dialog\')">View locations <span aria-hidden="true">→</span></button></div></article>';
 const keyPeople = [
@@ -243,23 +243,24 @@ function validateEnquiry(form) {
   const digits = phoneDigits(values.phone);
   const phoneOk = phonePattern.test(digits);
   const email = String(values.email || '').trim();
+  const emailMissing = !email;
+  const emailInvalid = !emailMissing && !emailPattern.test(email);
   const message = String(values.message || '').trim();
   const property = String(values.property_type || '').trim();
   const date = String(values.preferred_date || '').trim();
-  const emailInvalid = Boolean(email) && !emailPattern.test(email);
   const dateInvalid = Boolean(date) && (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date < todayIso());
   setFieldError(form, 'name', name.length < 2 ? 'Enter your name.' : '');
-  setFieldError(form, 'phone', phoneOk ? '' : 'Enter a 10-digit Indian mobile number.');
-  setFieldError(form, 'email', emailInvalid ? 'Check the email address or leave it blank.' : '');
+  setFieldError(form, 'phone', phoneOk ? '' : 'Enter a valid 10-digit Indian mobile number (optional +91 code).');
+  setFieldError(form, 'email', emailMissing ? 'Enter your email address.' : emailInvalid ? 'Enter a valid email address.' : '');
   setFieldError(form, 'service', values.service ? '' : 'Choose the service you need.');
   setFieldError(form, 'message', message.length < 10 ? 'Add at least 10 characters about the work.' : '');
   setFieldError(form, 'property_type', property && !propertyTypes.includes(property) ? 'Choose a property type.' : '');
   setFieldError(form, 'preferred_date', dateInvalid ? 'Choose today or a later date.' : '');
-  if (name.length < 2 || !phoneOk || emailInvalid || dateInvalid || !values.service || message.length < 10) return null;
+  if (name.length < 2 || !phoneOk || emailMissing || emailInvalid || dateInvalid || !values.service || message.length < 10) return null;
   return {
     name: name.slice(0, 120),
     phone: `+91${digits}`,
-    email: email ? email.slice(0, 160) : null,
+    email: email.slice(0, 160),
     location: String(values.location || '').trim().slice(0, 120) || null,
     service: String(values.service).slice(0, 120),
     property_type: property || null,
@@ -277,22 +278,43 @@ function enquiryStatus(form, text, tone = '') {
   status.classList.toggle('success', tone === 'success');
 }
 function whatsappText(payload, ref, createdAt) {
-  const received = new Date(createdAt || Date.now()).toLocaleString('en-IN', {
-    timeZone: 'Asia/Kolkata', day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
-  });
+  const submittedDate = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit'
+  }).format(new Date(createdAt || Date.now()));
   return [
-    '*New Site Inspection Request*',
-    `Ref: ${ref || 'pending'}`,
-    `*Name:* ${payload.name}`,
-    `*Phone:* ${displayPhone(phoneDigits(payload.phone))}`,
-    `*Location:* ${payload.location || 'not given'}`,
-    `*Service:* ${payload.service}`,
-    `*Property:* ${payload.property_type || 'not given'}`,
-    `*Preferred date:* ${payload.preferred_date || 'Any'}`,
-    `*Requirement:* ${payload.message}`,
-    `Received: ${received} IST`,
-    `Reply: https://wa.me/91${phoneDigits(payload.phone)}`
+    'GCGW – NEW SITE INSPECTION ENQUIRY',
+    '',
+    'CUSTOMER INFORMATION',
+    '',
+    `Name: ${payload.name}`,
+    `Phone: ${displayPhone(phoneDigits(payload.phone))}`,
+    `Email: ${payload.email}`,
+    '',
+    'PROJECT DETAILS',
+    '',
+    `Location: ${payload.location || 'not given'}`,
+    `Property Type: ${payload.property_type || 'not given'}`,
+    `Service Required: ${payload.service}`,
+    `Preferred Inspection Date: ${payload.preferred_date || 'Any'}`,
+    '',
+    'REQUIREMENT',
+    '',
+    payload.message,
+    '',
+    `Enquiry Reference: ${ref || 'pending'}`,
+    `Submission Date: ${submittedDate}`,
+    '',
+    'Please review this enquiry and contact the customer.'
   ].join('\n');
+}
+function successMessage(ref) {
+  return `Thank you for contacting GCGW!\n\nYour site inspection enquiry has been successfully submitted.\n\nOur team will review your requirements and contact you shortly.\n\nEnquiry Reference: ${ref}`;
+}
+function savedMessage(ref, emailState, whatsappState) {
+  const delayed = [];
+  if (emailState !== 'sent') delayed.push('email');
+  if (whatsappState !== 'sent') delayed.push('WhatsApp');
+  return `Thank you for contacting GCGW!\n\nWe have received and safely saved your enquiry, but our ${delayed.join(' and ')} notification${delayed.length > 1 ? 's are' : ' is'} temporarily delayed.\n\nEnquiry Reference: ${ref}\n\nOur team will follow up using the details you provided. For immediate assistance, please call +91 93985 77232.`;
 }
 async function sendEnquiry(form) {
   if (enquirySending) return;
@@ -312,7 +334,13 @@ async function sendEnquiry(form) {
   if (!endpoint) { enquiryStatus(form, 'The enquiry service is not configured. Please call +91 93985 77232.', 'error'); return; }
   const button = form.querySelector('[type="submit"]');
   enquirySending = true;
-  if (button) { button.dataset.label = button.textContent; button.disabled = true; button.textContent = 'Sending…'; }
+  form.setAttribute('aria-busy', 'true');
+  if (button) {
+    button.dataset.label = button.textContent;
+    button.disabled = true;
+    button.classList.add('is-sending');
+    button.textContent = 'Sending…';
+  }
   enquiryStatus(form, 'Sending your enquiry…');
   try {
     const response = await fetch(endpoint, {
@@ -333,13 +361,22 @@ async function sendEnquiry(form) {
       }
       return;
     }
+    // A response without a reference is not a recorded enquiry (for example, a honeypot hit).
+    if (!details.ok || !details.ref) {
+      enquiryStatus(form, 'We could not record your enquiry. Please call +91 93985 77232.', 'error');
+      return;
+    }
     localStorage.setItem(enquiryRateKey, String(Date.now()));
     form.reset();
     form.elements.preferred_date?.setAttribute('min', todayIso());
-    enquiryStatus(form, details.ref
-      ? `Thank you. Your reference is ${details.ref}. We will call you within one working day.`
-      : 'Thank you. We will call you within one working day.', 'success');
-    if (fallback) {
+    const notified = details.email === 'sent' && details.whatsapp === 'sent';
+    // Never claim full success when a notification failed: the enquiry is saved,
+    // but delivery is reported honestly and the owner still sees it in the dashboard.
+    enquiryStatus(form, notified
+      ? successMessage(details.ref)
+      : savedMessage(details.ref, details.email, details.whatsapp), notified ? 'success' : '');
+    if (fallback && !notified) {
+      fallback.textContent = 'Open WhatsApp draft (manual)';
       fallback.href = `https://wa.me/${ownerWhatsapp}?text=${encodeURIComponent(whatsappText(payload, details.ref, details.created_at))}`;
       fallback.hidden = false;
     }
@@ -347,7 +384,12 @@ async function sendEnquiry(form) {
     enquiryStatus(form, 'We could not send the enquiry. Please check your connection or call +91 93985 77232.', 'error');
   } finally {
     enquirySending = false;
-    if (button) { button.disabled = false; button.textContent = button.dataset.label || 'Send enquiry'; }
+    form.removeAttribute('aria-busy');
+    if (button) {
+      button.disabled = false;
+      button.classList.remove('is-sending');
+      button.textContent = button.dataset.label || 'Send enquiry';
+    }
   }
 }
 enquiryForms.forEach((form, index) => {
@@ -418,7 +460,7 @@ function paintEnquiries() {
     const phone = String(item.phone || '');
     const digits = phone.replace(/\D/g, '');
     const waNumber = digits.length === 10 ? `91${digits}` : digits;
-    return `<article class="enquiry-card"><header><h3>${esc(item.name)}</h3><time datetime="${esc(item.created_at || '')}">${esc(enquiryDate(item.created_at))}</time></header><p class="enquiry-meta">${esc([item.service, item.location].filter(Boolean).join(' · ') || 'Service not specified')}${item.email ? `<br>${esc(item.email)}` : ''}<br>${esc(phone)}</p><p class="enquiry-requirement">${esc(item.requirement)}</p><div class="enquiry-actions"><a href="tel:${esc(digits)}">Call</a><a href="https://wa.me/${esc(waNumber)}?text=${encodeURIComponent(`Hello ${item.name}, thank you for your enquiry to GCGW.`)}" target="_blank" rel="noopener">WhatsApp</a></div></article>`;
+    return `<article class="enquiry-card"><header><h3>${esc(item.name)}</h3><time datetime="${esc(item.created_at || '')}">${esc(enquiryDate(item.created_at))}</time></header><p class="enquiry-meta">${esc([item.service, item.location].filter(Boolean).join(' · ') || 'Service not specified')}${item.email ? `<br>${esc(item.email)}` : ''}<br>${esc(phone)}</p><p class="enquiry-requirement">${esc(item.message || item.requirement || '')}</p><div class="enquiry-actions"><a href="tel:${esc(digits)}">Call</a><a href="https://wa.me/${esc(waNumber)}?text=${encodeURIComponent(`Hello ${item.name}, thank you for your enquiry to GCGW.`)}" target="_blank" rel="noopener">WhatsApp</a></div></article>`;
   }).join('')}</div>`;
   list.querySelector('[data-refresh-enquiries]')?.addEventListener('click', () => loadAdminEnquiries(true));
 }
@@ -481,3 +523,32 @@ if (heroSection && 'IntersectionObserver' in window) {
     document.body.classList.toggle('hero-visible', entry.isIntersecting && entry.intersectionRatio > 0.55);
   }, { threshold: [0, 0.55, 1] }).observe(heroSection);
 }
+
+/* Vouch promotion: shown once per browser session. The dialog is closed in
+   static HTML, so the site is completely usable if this script does not run. */
+(() => {
+  const popup = $('#vouch-popup');
+  if (!popup) return;
+  const key = 'gcgw-vouch-popup-seen';
+  const markSeen = () => { try { sessionStorage.setItem(key, '1'); } catch { /* private mode */ } };
+  const dismiss = () => { try { popup.close(); } catch { popup.removeAttribute('open'); } };
+  let alreadySeen = false;
+  try { alreadySeen = sessionStorage.getItem(key) === '1'; } catch { /* private mode */ }
+  if (alreadySeen) return;
+  setTimeout(() => {
+    if (popup.open) return;
+    markSeen();
+    // A plain open dialog is non-modal: no dimmed backdrop, no inert page.
+    popup.setAttribute('open', '');
+  }, 900);
+  document.addEventListener('click', event => {
+    if (!popup.open || event.target.closest('#vouch-popup')) return;
+    markSeen();
+    dismiss();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && popup.open) { markSeen(); dismiss(); }
+  });
+  popup.addEventListener('cancel', markSeen);
+  popup.querySelector('.vouch-popup-close')?.addEventListener('click', () => { markSeen(); dismiss(); });
+})();

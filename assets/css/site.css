@@ -322,6 +322,20 @@ button { cursor: pointer; }
   white-space: nowrap;
 }
 .nav-cta:hover { background: var(--accent); color: #fff !important; }
+.nav-vouch {
+  padding: 12px 18px !important;
+  border: 1px solid var(--accent) !important;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--accent) !important;
+  font-size: .76rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+}
+.nav-vouch:hover { background: var(--accent); border-color: var(--accent); color: #fff !important; }
 
 .menu-button {
   display: none;
@@ -690,8 +704,11 @@ button { cursor: pointer; }
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 45%;
   transition: transform .25s ease;
 }
+/* The only Karnataka photograph is portrait; keep the working subject in view. */
+#projects-grid .location-cover img.cover-portrait { object-position: center 18%; }
 #projects-grid .location-cover:hover img { transform: scale(1.025); }
 #projects-grid .project-body {
   display: flex;
@@ -1281,6 +1298,11 @@ dialog .close {
     min-height: 50px;
     text-align: center;
   }
+  .main-nav .nav-vouch {
+    margin-top: 8px;
+    min-height: 50px;
+    text-align: center;
+  }
 
   .hero { display: block; min-height: 0; }
   .hero-media {
@@ -1412,4 +1434,80 @@ dialog .close {
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
   }
+}
+
+/* Vouch promotional card — fixed, top-right, non-modal.
+   It overrides the shared dialog stylesheet, which centres dialogs and dims
+   the page. This card must leave the website visible and interactive. */
+.vouch-popup {
+  --vouch-top: 120px;
+  --vouch-right: 24px;
+  position: fixed !important;
+  inset: var(--vouch-top) var(--vouch-right) auto auto !important;
+  transform: none !important;
+  width: 350px;
+  max-width: calc(100vw - (var(--vouch-right) * 2));
+  margin: 0;
+  padding: 26px 26px 24px;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--accent);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 18px 48px rgb(20 22 23 / .22);
+  z-index: 80;
+}
+.vouch-popup[open] { animation: vouch-pop-in .28s ease-out; }
+@keyframes vouch-pop-in { from { opacity: 0; translate: 0 -8px; } to { opacity: 1; translate: 0 0; } }
+body:has(#vouch-popup[open]) { overflow: auto !important; }
+.vouch-popup-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.vouch-popup-close:hover { background: var(--stone); color: var(--ink); }
+.vouch-popup-close:focus-visible,
+.vouch-popup-cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.vouch-popup h2 {
+  margin: 0 34px 12px 0;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  line-height: 1.15;
+  letter-spacing: -.02em;
+}
+.vouch-popup p { margin: 0 0 18px; color: var(--slate); font-size: .92rem; line-height: 1.55; }
+.vouch-audience {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 22px;
+  padding: 0;
+  list-style: none;
+}
+.vouch-audience li {
+  padding: 7px 11px;
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  color: var(--accent);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+.vouch-popup-cta { width: 100%; }
+.vouch-popup-cta:hover { background: var(--accent-ink); }
+@media (max-width: 960px) {
+  .vouch-popup { --vouch-top: 108px; --vouch-right: 16px; }
+}
+@media (max-width: 480px) {
+  .vouch-popup { padding: 24px 20px 20px; }
+  .vouch-popup h2 { font-size: 1.45rem; }
 }

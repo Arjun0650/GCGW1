@@ -18,6 +18,7 @@ export type Env = {
   RESEND_API_KEY: string;
   RESEND_FROM: string;
   OWNER_EMAIL: string;
+  OWNER_EMAIL_2: string;
   OWNER_WHATSAPP: string;
   WHATSAPP_TOKEN: string;
   WHATSAPP_PHONE_ID: string;
@@ -80,6 +81,7 @@ function json(status: number, body: unknown, origin?: string): Response {
 /** Provider text can echo a phone number back; keep digits out of logs and rows. */
 function safeReason(value: unknown): string {
   const text = String(value ?? '')
+    .replace(/[^\s@]+@[^\s@]+\.[^\s@]+/g, '[email]')
     .replace(/\d{7,}/g, '[number]')
     .replace(/\s+/g, ' ')
     .trim();
@@ -155,6 +157,9 @@ async function sendEmail(
   deps: Deps,
   message: { to: string; subject: string; html: string; text: string; replyTo?: string | null }
 ): Promise<{ ok: boolean; detail: string }> {
+  if (!env.RESEND_API_KEY || !message.to) {
+    return { ok: false, detail: 'failed: email secrets are not configured' };
+  }
   const from = env.RESEND_FROM || 'GCGW Website <info@gcgw.co.in>';
   return withRetries(deps, () => deps.fetch('https://api.resend.com/emails', {
     method: 'POST',
@@ -171,6 +176,34 @@ async function sendEmail(
       ...(message.replyTo ? { reply_to: message.replyTo } : {})
     })
   }));
+}
+
+/**
+ * Send the same enquiry to both configured business recipients. Each address
+ * gets its own Resend call so one failure never hides the other, and duplicate
+ * addresses are rejected instead of producing two identical notifications.
+ */
+async function sendOwnerEmails(
+  env: Env,
+  deps: Deps,
+  message: Omit<Parameters<typeof sendEmail>[2], 'to'>
+): Promise<{ ok: boolean; detail: string }> {
+  const recipients = [...new Set([
+    String(env.OWNER_EMAIL || '').trim(),
+    String(env.OWNER_EMAIL_2 || '').trim()
+  ].filter(Boolean))];
+  if (recipients.length !== 2) {
+    return { ok: false, detail: 'failed: two distinct email recipients are not configured' };
+  }
+  const results = await Promise.all(recipients.map(to => sendEmail(env, deps, { ...message, to })));
+  const failures = results
+    .map((result, index) => ({ result, label: `recipient ${index + 1}` }))
+    .filter(entry => !entry.result.ok);
+  if (!failures.length) return { ok: true, detail: 'sent' };
+  const detail = failures
+    .map(({ result, label }) => `${label}: ${safeReason(result.detail.replace(/^failed:\s*/i, ''))}`)
+    .join('; ');
+  return { ok: false, detail: `failed: ${safeReason(detail)}` };
 }
 
 async function sendWhatsApp(
@@ -278,8 +311,7 @@ async function notifyOwner(
   const email = buildEmail(enquiry, meta);
   const whatsapp = buildWhatsApp(enquiry, meta);
   const [emailResult, whatsappResult] = await Promise.all([
-    sendEmail(env, deps, {
-      to: env.OWNER_EMAIL,
+    sendOwnerEmails(env, deps, {
       subject: email.subject,
       html: email.html,
       text: email.text,
