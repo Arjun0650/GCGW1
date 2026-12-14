@@ -15,6 +15,6 @@ window.GCGW_GALLERY_MEDIA = {
     videoInfo: [[90.15,478,850], [16.78,848,478], [18.8,848,478], [64.92,848,478], [27.51,480,864], [38.48,478,850], [22.91,816,464], [30.16,816,464]] },
   "pune": { cover: 'gallery/pune/pune-photo-02-thumb.webp', photos: 7, videos: 2,
     videoInfo: [[2.56,464,832], [26.71,464,832]] },
-  "telangana": { cover: 'gallery/telangana/telangana-photo-01-thumb.webp', photos: 4, videos: 1,
+  "telangana": { cover: 'gallery/telangana/telangana-photo-01-thumb.webp', photos: 3, videos: 1,
     videoInfo: [[50.82,478,850]] },
 };

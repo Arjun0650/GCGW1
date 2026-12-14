@@ -38,6 +38,7 @@
   <link rel="stylesheet" href="dialog-overlay.css?v=20261022-fixed-dialogs">
   <link rel="stylesheet" href="assets/css/site.css?v=20261213-images">
   <link rel="stylesheet" href="assets/css/stage3.css?v=20261211-enquiry">
+  <link rel="stylesheet" href="assets/css/premium-desktop.css?v=20261216-cleanup2">
   <link rel="stylesheet" href="assets/css/hero-mobile.css?v=20261115-hero">
   <script type="application/ld+json">
   {
@@ -139,6 +140,28 @@
       </a>
       <button class="menu-button" type="button" aria-label="Open menu" aria-expanded="false">Menu</button>
       <nav class="main-nav" aria-label="Main">
+        <div class="desktop-nav">
+          <a href="/">HOME</a>
+          <div class="service-menu-wrap" data-service-menu data-open="false">
+            <a class="service-label" href="/services/">Services</a>
+            <button class="service-arrow" type="button" aria-label="Toggle services menu" aria-expanded="false" aria-controls="desktop-service-menu"><span class="chev" aria-hidden="true"></span></button>
+            <div class="desktop-service-menu" id="desktop-service-menu" hidden>
+              <a href="/services/">All services</a>
+              <a href="/services/guniting/">Guniting</a>
+              <a href="/services/structural-repairs/">Structural Repairs</a>
+              <a href="/services/concrete-rehabilitation/">Concrete Rehabilitation</a>
+              <a href="/services/grouting-crack-treatment/">Grouting &amp; Crack Treatment</a>
+              <a href="/services/specialised-civil-works/">Specialised Civil Works</a>
+              <a href="/services/soil-anchoring/">Soil Anchoring</a>
+              <a href="/services/sand-blasting/">Sand Blasting Work</a>
+              <a href="/services/ms-structure-painting/">Painting of MS Structures</a>
+            </div>
+          </div>
+          <a href="/how-we-work/">How we work</a>
+          <a href="/projects/">Projects</a>
+          <a href="/team/">Team</a>
+          <a href="/contact/">Contact</a>
+        </div>
         <a href="#top">HOME</a>
         <details class="nav-services">
           <summary>Services</summary>
@@ -243,11 +266,6 @@
       </div>
     </section>
 
-    <figure class="site-band">
-      <img src="gallery/telangana/telangana-photo-02.webp" width="1280" height="960" alt="Workers fixing reinforcement mesh from a boom lift on a rock face" loading="lazy" decoding="async">
-      <figcaption><b>On site</b>Mesh fixing from a boom lift — slope protection and anchoring work.</figcaption>
-    </figure>
-
     <section id="process" class="section" aria-labelledby="process-title">
       <div class="wrap">
         <div class="process-head">
@@ -295,6 +313,11 @@
 
     <section id="projects" class="section section--surface" aria-labelledby="projects-title">
       <div class="wrap">
+        <div class="desktop-projects-head">
+          <p class="section-kicker">OUR PROJECTS</p>
+          <h2 class="projects-heading">Selected Projects</h2>
+          <p class="projects-intro">Showcase GCGW's actual engineering and construction work.</p>
+        </div>
         <div class="projects-head">
           <div>
             <p class="kicker">05 / Projects</p>
@@ -350,6 +373,7 @@
             <div class="project-body"><span class="project-meta">Our reach</span><h3>More project locations</h3><button class="view-gallery more-project-button" type="button" data-open-project-list onclick="gcgwOpenDialog('project-list-dialog')">View locations <span aria-hidden="true">→</span></button></div>
           </article>
         </div>
+        <a class="explore-projects" href="/projects/">View more projects →</a>
         <div class="projects-carousel-bar" aria-label="Project carousel controls">
           <button class="carousel-count" id="projects-count" type="button" aria-label="Next project">1 / 8</button>
           <div class="carousel-dots" id="projects-dots" role="tablist" aria-label="Choose a project slide"></div>
@@ -408,6 +432,30 @@
             <div class="person-body"><h3>M. Shanker</h3><p class="person-role">CA</p></div>
           </article>
         </div>
+        <div class="exec-team">
+          <p class="section-kicker">THE PEOPLE BEHIND THE WORK</p>
+          <article class="exec-profile exec-profile--ceo">
+            <div class="exec-photo"><img src="assets/img/owner-gopal.webp" width="900" height="1051" alt="Gopal Chavan" loading="lazy" decoding="async"></div>
+            <div class="exec-copy">
+              <p class="exec-label">CEO PROFILE</p>
+              <h3>Gopal Chavan</h3>
+              <p class="exec-role">Founder</p>
+              <p class="exec-intro">Gopal Chavan founded GCGW. The firm's work is guided by its motto, Integrity &amp; Perfection. Every project starts with a site inspection and a written method statement, so the repair scope is agreed before work begins.</p>
+              <blockquote class="exec-quote"><p>“Strong foundations, disciplined execution and quality workmanship are the building blocks of lasting engineering.”</p></blockquote>
+            </div>
+          </article>
+          <article class="exec-profile exec-profile--founder">
+            <div class="exec-copy">
+              <p class="exec-label">CO-FOUNDER PROFILE</p>
+              <h3>Kevil Jadhav</h3>
+              <p class="exec-role">Co-Founder</p>
+              <p class="exec-intro">Kevil Jadhav is co-founder of GCGW. The company works with housing societies, builders, industrial and commercial owners, architects and structural consultants.</p>
+              <blockquote class="exec-quote"><p>“Every successful project begins with clear planning, teamwork and a commitment to delivering work that lasts.”</p></blockquote>
+            </div>
+            <div class="exec-photo"><img src="assets/img/owner-kevil.webp" width="900" height="1072" alt="Kevil Jadhav" loading="lazy" decoding="async"></div>
+          </article>
+        </div>
+        <a class="meet-team" href="/team/">Meet our team →</a>
       </div>
     </section>
 
@@ -727,9 +775,9 @@
   </script>
   <script src="config.js"></script>
   <script src="site-data.js?v=20261115-stage2b"></script>
-  <script src="gallery-media.js?v=20261213-images"></script>
+  <script src="gallery-media.js?v=20261216-cleanup"></script>
   <script src="gallery-runtime.js?v=20261116-gallery"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script defer src="app.js?v=20261213-images"></script>
+  <script defer src="app.js?v=20261216-cleanup"></script>
 </body>
 </html>

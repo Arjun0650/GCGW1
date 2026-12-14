@@ -80,7 +80,6 @@ button { cursor: pointer; }
 /* Dark bands need a light ring. Red never becomes a text colour there. */
 .topbar :focus-visible,
 .hero :focus-visible,
-.site-band :focus-visible,
 .quotes :focus-visible,
 .contact-band :focus-visible,
 .site-foot :focus-visible,
@@ -530,37 +529,6 @@ button { cursor: pointer; }
   justify-self: end;
   color: var(--accent-ink);
   font-size: 1.1rem;
-}
-
-/* Full-width site band ---------------------------------------------------- */
-.site-band {
-  position: relative;
-  margin: 0;
-  background: var(--charcoal-2);
-}
-.site-band img {
-  width: 100%;
-  height: clamp(260px, 38vw, 480px);
-  object-fit: cover;
-}
-.site-band figcaption {
-  position: absolute;
-  left: var(--gutter);
-  bottom: 0;
-  display: grid;
-  gap: 6px;
-  max-width: min(620px, calc(100% - 36px));
-  padding: 20px 24px;
-  background: var(--charcoal);
-  color: var(--stone);
-  font-size: .9rem;
-}
-.site-band figcaption b {
-  color: #d9d6cf;
-  font-size: .66rem;
-  font-weight: 600;
-  letter-spacing: .16em;
-  text-transform: uppercase;
 }
 
 /* Process ----------------------------------------------------------------- */
@@ -1405,9 +1373,6 @@ dialog .close {
 
   .people-grid { gap: 18px; }
   .person-body h3 { font-size: 1.3rem; }
-
-  .site-band figcaption { padding: 14px 16px; font-size: .82rem; }
-  .site-band figcaption b { font-size: .6rem; }
 
   .faq summary { font-size: 1.22rem; }
 
