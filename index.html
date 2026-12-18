@@ -128,6 +128,9 @@
     ]
   }
   </script>
+  <link rel="stylesheet" href="assets/css/theme-design2.css?v=20261218b">
+  <link rel="stylesheet" href="assets/css/refinement.css?v=20261218c">
+  <link rel="stylesheet" href="assets/css/mobile-redesign.css?v=20261218f">
 </head>
 <body id="top" class="has-mobile-cta">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -140,6 +143,7 @@
       </a>
       <button class="menu-button" type="button" aria-label="Open menu" aria-expanded="false">Menu</button>
       <nav class="main-nav" aria-label="Main">
+        <button class="nav-close" type="button" aria-label="Close menu">×</button>
         <div class="desktop-nav">
           <a href="/">HOME</a>
           <div class="service-menu-wrap" data-service-menu data-open="false">
@@ -162,29 +166,45 @@
           <a href="/team/">Team</a>
           <a href="/contact/">Contact</a>
         </div>
-        <a href="#top">HOME</a>
+        <a href="/">HOME</a>
+        <a class="mobile-about-link" href="/#about">About Us</a>
+          <div class="mobile-services-group">
+            <a class="mobile-services-link" href="/services/">Services</a>
+            <button class="mobile-services-toggle" type="button" aria-expanded="false" aria-label="Toggle services menu">+</button>
+            <div class="mobile-services-menu" hidden>
+            <a href="/services/guniting/">Guniting</a>
+            <a href="/services/structural-repairs/">Structural repairs</a>
+            <a href="/services/concrete-rehabilitation/">Concrete rehabilitation</a>
+            <a href="/services/grouting-crack-treatment/">Grouting & crack treatment</a>
+            <a href="/services/specialised-civil-works/">Specialised civil works</a>
+            <a href="/services/soil-anchoring/">Soil anchoring</a>
+            <a href="/services/sand-blasting/">Sand blasting work</a>
+            <a href="/services/ms-structure-painting/">Painting of MS structures</a>
+            </div>
+          </div>
         <details class="nav-services">
           <summary>Services</summary>
           <div class="services-menu">
-            <a href="#services">Guniting</a>
-            <a href="#services">Structural repairs</a>
-            <a href="#services">Concrete rehabilitation</a>
-            <a href="#services">Grouting &amp; crack treatment</a>
-            <a href="#services">Specialised civil works</a>
-            <a href="#services">Soil anchoring</a>
-            <a href="#services">Sand blasting work</a>
-            <a href="#services">Painting of MS structures</a>
+            <a href="/services/guniting/">Guniting</a>
+            <a href="/services/structural-repairs/">Structural repairs</a>
+            <a href="/services/concrete-rehabilitation/">Concrete rehabilitation</a>
+            <a href="/services/grouting-crack-treatment/">Grouting &amp; crack treatment</a>
+            <a href="/services/specialised-civil-works/">Specialised civil works</a>
+            <a href="/services/soil-anchoring/">Soil anchoring</a>
+            <a href="/services/sand-blasting/">Sand blasting work</a>
+            <a href="/services/ms-structure-painting/">Painting of MS structures</a>
           </div>
         </details>
-        <a href="#process">How we work</a>
-        <a href="#projects">Projects</a>
-        <a href="#team">Team</a>
-        <a href="#contact">Contact</a>
-        <a class="nav-cta" href="#contact" data-open-inquiry>Free site inspection</a>
+        <a href="/how-we-work/">How we work</a>
+        <a href="/projects/">Projects</a>
+        <a href="/team/">Team</a>
+        <a href="/contact/">Contact</a>
+        <a class="nav-cta" href="/contact/" data-open-inquiry>Free site inspection</a>
         <a class="nav-vouch" href="https://vouch-website-omega.vercel.app/" target="_blank" rel="noopener noreferrer">Visit Vouch ↗</a>
       </nav>
     </div>
   </header>
+  <div class="nav-overlay" aria-hidden="true" hidden></div>
 
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
@@ -439,8 +459,8 @@
             <div class="exec-copy">
               <p class="exec-label">CEO PROFILE</p>
               <h3>Gopal Chavan</h3>
-              <p class="exec-role">Founder</p>
-              <p class="exec-intro">Gopal Chavan founded GCGW. The firm's work is guided by its motto, Integrity &amp; Perfection. Every project starts with a site inspection and a written method statement, so the repair scope is agreed before work begins.</p>
+              <p class="exec-role">Founder | 15+ Years of Experience</p>
+              <p class="exec-intro">With over 15 years of experience in the civil engineering industry, Gopal Chavan leads GCGW with a strong commitment to quality, reliability and customer satisfaction. He believes every project should reflect engineering excellence, dependable execution and lasting value.</p>
               <blockquote class="exec-quote"><p>“Strong foundations, disciplined execution and quality workmanship are the building blocks of lasting engineering.”</p></blockquote>
             </div>
           </article>
@@ -448,8 +468,8 @@
             <div class="exec-copy">
               <p class="exec-label">CO-FOUNDER PROFILE</p>
               <h3>Kevil Jadhav</h3>
-              <p class="exec-role">Co-Founder</p>
-              <p class="exec-intro">Kevil Jadhav is co-founder of GCGW. The company works with housing societies, builders, industrial and commercial owners, architects and structural consultants.</p>
+              <p class="exec-role">Co-Founder | 10+ Years of Experience</p>
+              <p class="exec-intro">With over 10 years of industry experience, Kevil Jadhav brings strong execution expertise and leadership to GCGW. He believes in disciplined teamwork, effective site management and delivering every project with dedication and responsibility.</p>
               <blockquote class="exec-quote"><p>“Every successful project begins with clear planning, teamwork and a commitment to delivering work that lasts.”</p></blockquote>
             </div>
             <div class="exec-photo"><img src="assets/img/owner-kevil.webp" width="900" height="1072" alt="Kevil Jadhav" loading="lazy" decoding="async"></div>
@@ -507,8 +527,8 @@
     <section id="contact" class="contact-band" aria-labelledby="contact-title">
       <div class="wrap contact-grid">
         <div>
-          <p class="kicker kicker--light">08 / Contact</p>
-          <h2 id="contact-title">Tell us what the structure is doing.</h2>
+          <p class="kicker kicker--light">GET IN TOUCH</p>
+          <h2 id="contact-title">LET'S DISCUSS YOUR PROJECT</h2>
           <p class="contact-lead">Send the location, a short description and a few photographs if you have them. We will review the requirement and arrange a site inspection.</p>
           <address class="contact-details">
             <p>
@@ -532,18 +552,18 @@
           </div>
         </div>
         <form class="enquiry enquiry-form" data-inquiry-form novalidate>
-          <p class="kicker kicker--light">Project enquiry</p>
+          <p class="kicker kicker--light form-heading">REQUEST A FREE SITE INSPECTION</p>
           <input type="hidden" name="source" value="Homepage contact section">
           <div class="enquiry-row">
-            <label>Your name <span class="req" aria-hidden="true">*</span><input name="name" autocomplete="name" maxlength="120" required><span class="field-error" data-error="name"></span></label>
-            <label>Phone number <span class="req" aria-hidden="true">*</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="18" placeholder="+91 or 10-digit mobile" required><span class="field-error" data-error="phone"></span></label>
+            <label>Full Name <span class="req" aria-hidden="true">*</span><input name="name" autocomplete="name" maxlength="120" required><span class="field-error" data-error="name"></span></label>
+            <label>Mobile Number <span class="req" aria-hidden="true">*</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="18" placeholder="+91 or 10-digit mobile" required><span class="field-error" data-error="phone"></span></label>
           </div>
           <div class="enquiry-row">
-            <label>Email address <span class="req" aria-hidden="true">*</span><input type="email" name="email" autocomplete="email" maxlength="160" required><span class="field-error" data-error="email"></span></label>
-            <label>Project location<input name="location" maxlength="120" placeholder="City or state"><span class="field-error" data-error="location"></span></label>
+            <label>Email Address <span class="req" aria-hidden="true">*</span><input type="email" name="email" autocomplete="email" maxlength="160" required><span class="field-error" data-error="email"></span></label>
+            <label>City / Location<input name="location" maxlength="120" placeholder="City or state"><span class="field-error" data-error="location"></span></label>
           </div>
           <div class="enquiry-row">
-            <label>Property type <span class="optional">(optional)</span>
+            <label>Property Type <span class="optional">(optional)</span>
               <select name="property_type">
                 <option value="">Select if known</option>
                 <option>Housing society</option>
@@ -553,12 +573,12 @@
               </select>
               <span class="field-error" data-error="property_type"></span>
             </label>
-            <label>Preferred inspection date <span class="optional">(optional)</span>
+            <label>Inspection Date <span class="optional">(optional)</span>
               <input type="date" name="preferred_date">
               <span class="field-error" data-error="preferred_date"></span>
             </label>
           </div>
-          <label class="enquiry-full">Service required <span class="req" aria-hidden="true">*</span>
+          <label class="enquiry-full">Service Required <span class="req" aria-hidden="true">*</span>
             <select name="service" required>
               <option value="">Select a service</option>
               <option>Guniting</option>
@@ -573,7 +593,7 @@
             </select>
             <span class="field-error" data-error="service"></span>
           </label>
-          <label class="enquiry-full">Requirement <span class="req" aria-hidden="true">*</span>
+          <label class="enquiry-full">Project Requirements <span class="req" aria-hidden="true">*</span>
             <textarea name="message" maxlength="2000" placeholder="Tell us briefly about the work you need." required></textarea>
             <span class="field-error" data-error="message"></span>
           </label>
@@ -656,15 +676,15 @@
     <form class="enquiry enquiry-form" data-inquiry-form novalidate>
       <input type="hidden" name="source" value="Header enquiry form">
       <div class="enquiry-row">
-        <label>Your name <span class="req" aria-hidden="true">*</span><input name="name" autocomplete="name" maxlength="120" required><span class="field-error" data-error="name"></span></label>
-        <label>Phone number <span class="req" aria-hidden="true">*</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="18" placeholder="+91 or 10-digit mobile" required><span class="field-error" data-error="phone"></span></label>
+        <label>Full Name <span class="req" aria-hidden="true">*</span><input name="name" autocomplete="name" maxlength="120" required><span class="field-error" data-error="name"></span></label>
+        <label>Mobile Number <span class="req" aria-hidden="true">*</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="18" placeholder="+91 or 10-digit mobile" required><span class="field-error" data-error="phone"></span></label>
       </div>
       <div class="enquiry-row">
-        <label>Email address <span class="req" aria-hidden="true">*</span><input type="email" name="email" autocomplete="email" maxlength="160" required><span class="field-error" data-error="email"></span></label>
-        <label>Project location<input name="location" maxlength="120" placeholder="City or state"><span class="field-error" data-error="location"></span></label>
+        <label>Email Address <span class="req" aria-hidden="true">*</span><input type="email" name="email" autocomplete="email" maxlength="160" required><span class="field-error" data-error="email"></span></label>
+        <label>City / Location<input name="location" maxlength="120" placeholder="City or state"><span class="field-error" data-error="location"></span></label>
       </div>
       <div class="enquiry-row">
-        <label>Property type <span class="optional">(optional)</span>
+        <label>Property Type <span class="optional">(optional)</span>
           <select name="property_type">
             <option value="">Select if known</option>
             <option>Housing society</option>
@@ -674,12 +694,12 @@
           </select>
           <span class="field-error" data-error="property_type"></span>
         </label>
-        <label>Preferred inspection date <span class="optional">(optional)</span>
+        <label>Inspection Date <span class="optional">(optional)</span>
           <input type="date" name="preferred_date">
           <span class="field-error" data-error="preferred_date"></span>
         </label>
       </div>
-      <label class="enquiry-full">Service required <span class="req" aria-hidden="true">*</span>
+      <label class="enquiry-full">Service Required <span class="req" aria-hidden="true">*</span>
         <select name="service" required>
           <option value="">Select a service</option>
           <option>Guniting</option>
@@ -694,7 +714,7 @@
         </select>
         <span class="field-error" data-error="service"></span>
       </label>
-      <label class="enquiry-full">Requirement <span class="req" aria-hidden="true">*</span>
+      <label class="enquiry-full">Project Requirements <span class="req" aria-hidden="true">*</span>
         <textarea name="message" maxlength="2000" placeholder="Tell us briefly about the work you need." required></textarea>
         <span class="field-error" data-error="message"></span>
       </label>
@@ -736,6 +756,7 @@
   <dialog id="vouch-popup" class="vouch-popup" aria-labelledby="vouch-popup-title" aria-describedby="vouch-popup-desc">
     <button class="vouch-popup-close" type="button" aria-label="Close Vouch promotion">×</button>
     <h2 id="vouch-popup-title">Have a Business? Meet Vouch.</h2>
+    <div class="vouch-mobile-copy"><strong>Discover Vouch</strong><span>A smarter collaborative workspace for businesses and accounting professionals.</span></div>
     <p id="vouch-popup-desc">Manage your business finances, collaborate with Chartered Accountants, and simplify your accounting operations with Vouch.</p>
     <ul class="vouch-audience" aria-label="Who Vouch is for">
       <li>Business Owners</li>
@@ -779,5 +800,6 @@
   <script src="gallery-runtime.js?v=20261116-gallery"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="app.js?v=20261216-cleanup"></script>
+  <script src="assets/js/mobile-nav.js?v=20261218e" defer></script>
 </body>
 </html>

@@ -5,3 +5,12 @@ node_modules/
 
 # Local Netlify folder
 .netlify
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Private keys and credentials
+*.pem
+*.key

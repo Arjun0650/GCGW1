@@ -1,0 +1,233 @@
+/* GCGW Design 2 colour theme.
+   Central palette overrides only. No layout, typography or behaviour changes. */
+
+:root {
+  --brand-white: #FFFFFF;
+  --brand-navy: #172554;
+  --brand-blue: #2457D6;
+  --brand-ink: #171717;
+  --brand-muted: #64748B;
+  --brand-surface: #F5F7FA;
+  --brand-border: #E5E7EB;
+  --brand-hover: #1D4ED8;
+
+  --charcoal: var(--brand-navy);
+  --charcoal-2: var(--brand-navy);
+  --charcoal-3: var(--brand-navy);
+  --dark: var(--brand-navy);
+  --paper: var(--brand-white);
+  --sand: var(--brand-white);
+  --white: var(--brand-white);
+  --ink: var(--brand-ink);
+  --slate: var(--brand-muted);
+  --muted: var(--brand-muted);
+  --concrete: var(--brand-muted);
+  --stone: var(--brand-surface);
+  --line: var(--brand-border);
+  --line-dark: var(--brand-border);
+  --accent: var(--brand-blue);
+  --accent-ink: var(--brand-hover);
+  --orange: var(--brand-blue);
+}
+
+/* Base surfaces and text */
+body { background: var(--brand-white); color: var(--brand-ink); }
+a { color: inherit; }
+::selection { background: var(--brand-blue); color: var(--brand-white); }
+
+/* Header and navigation */
+.site-head,
+.site-header,
+header { background: var(--brand-white); border-bottom-color: var(--brand-border); }
+.main-nav,
+.main-nav > a,
+.main-nav > a:hover,
+.nav-services > summary,
+.desktop-nav > a,
+.desktop-nav .service-label { color: var(--brand-navy); }
+.main-nav > a:hover,
+.nav-services > summary:hover,
+.nav-services[open] > summary,
+.desktop-nav > a:hover,
+.desktop-nav .service-label:hover { color: var(--brand-blue); border-bottom-color: var(--brand-blue); }
+.nav-cta { background: var(--brand-navy); color: var(--brand-white) !important; }
+.nav-cta:hover { background: var(--brand-blue); color: var(--brand-white) !important; }
+.nav-vouch { background: transparent; border-color: var(--brand-blue); color: var(--brand-blue) !important; }
+.nav-vouch:hover { background: var(--brand-blue); border-color: var(--brand-blue); color: var(--brand-white) !important; }
+.services-menu,
+.desktop-service-menu { background: var(--brand-white); border-color: var(--brand-border); border-top-color: var(--brand-blue); }
+.services-menu a:hover { background: var(--brand-surface); border-left-color: var(--brand-blue); color: var(--brand-navy); }
+.menu-button { border-color: var(--brand-navy); color: var(--brand-navy); }
+.menu-button[aria-expanded="true"] { background: var(--brand-navy); color: var(--brand-white); }
+nav { background: var(--brand-white); }
+nav a,
+nav a.active { color: var(--brand-navy); }
+nav a.active,
+nav a[aria-current="page"],
+.desktop-nav a[aria-current="page"] { color: var(--brand-blue); border-bottom-color: var(--brand-blue); }
+
+/* Hero: keep composition, change only colour */
+.hero { background: var(--brand-navy); }
+.hero-media figcaption { background: rgb(23 37 84 / .88); color: var(--brand-surface); }
+.hero-panel { background: rgb(255 255 255 / .94); color: var(--brand-ink); }
+.hero-panel .kicker,
+.kicker,
+.page-hero .section-kicker,
+.section-kicker { color: var(--brand-blue); }
+.kicker::before,
+.hero-quote::before { background: var(--brand-blue); }
+.hero-panel h1,
+.page-hero h1 { color: var(--brand-navy); }
+.hero-lead,
+.page-hero p:not(.section-kicker),
+.lead { color: var(--brand-muted); }
+
+/* Buttons and CTAs */
+.btn-primary,
+.button.primary,
+.contact-primary,
+.explore-projects,
+.meet-team { background: var(--brand-blue); color: var(--brand-white); }
+.btn-primary:hover,
+.button.primary:hover,
+.contact-primary:hover,
+.explore-projects:hover,
+.meet-team:hover { background: var(--brand-hover); color: var(--brand-white); }
+.btn-light,
+.btn-outline,
+.button.text,
+.contact-secondary { background: var(--brand-white); border-color: var(--brand-navy); color: var(--brand-navy); }
+.btn-light:hover,
+.btn-outline:hover,
+.contact-secondary:hover { background: var(--brand-navy); color: var(--brand-white); }
+.text-link,
+.text-link-small,
+.view-project,
+.view-gallery,
+.breadcrumbs a,
+.foot-links a,
+.foot-contact a { color: var(--brand-blue); }
+.text-link:hover,
+.text-link-small:hover,
+.view-project:hover,
+.view-gallery:hover { color: var(--brand-hover); }
+.hero-media::after { background: linear-gradient(to top, rgb(23 37 84 / .5), rgb(23 37 84 / 0)); }
+
+/* Sections */
+.section { background: var(--brand-white); }
+.section--surface,
+.surface,
+.quotes,
+.contact-band,
+.contact,
+.leader-profile,
+.leader-profile.reverse,
+.work-section,
+.client-section,
+.leadership-preview,
+.method-section,
+.team-card,
+.stats { background: var(--brand-surface); }
+.quotes,
+.contact-band,
+.contact,
+.work-hero,
+.leadership-hero,
+.quote-section,
+.leadership-closing,
+.cta-band { color: var(--brand-white); }
+.quotes .kicker,
+.contact-band .kicker,
+.work-hero p:not(.eyebrow),
+.leadership-hero p:not(.eyebrow),
+.quote-section p:not(.eyebrow):not(.signature),
+.signature,
+.contact p:not(.eyebrow),
+.stats span { color: var(--brand-surface); }
+.quote-card figcaption strong,
+.contact-facts strong,
+.foot-title { color: var(--brand-white); }
+.contact-details a,
+.foot-address a:hover { color: var(--brand-blue); }
+
+/* Cards, service index and highlights */
+.service-index li,
+.info-card,
+.project-card,
+.person-card,
+.faq-item,
+.admin-dialog { background: var(--brand-white); border-color: var(--brand-border); }
+.service-index li:hover { background: var(--brand-surface); }
+.service-index h3 a,
+.info-card h3,
+.project-card h3,
+.person-card h3,
+.prose h2,
+.prose h3 { color: var(--brand-navy); }
+.service-index p,
+.info-card p,
+.project-desc,
+.person-card p { color: var(--brand-muted); }
+.service-index h3 a:hover { border-bottom-color: var(--brand-blue); }
+.stats strong { color: var(--brand-navy); }
+.stats .highlight,
+.stats strong:nth-child(even) { color: var(--brand-blue); }
+.location-card > img,
+.location-cover,
+.location-image-placeholder,
+.gallery-tile-media,
+.hero-visual,
+.leader-photo { background: var(--brand-surface); }
+
+/* Forms and inputs */
+input,
+select,
+textarea { border-color: var(--brand-border); background: var(--brand-white); color: var(--brand-ink); }
+input:focus,
+select:focus,
+textarea:focus { outline-color: var(--brand-blue); }
+.form-status.success { color: var(--brand-blue); }
+
+/* Footer */
+.site-foot,
+footer { background: var(--brand-navy); color: var(--brand-white); }
+.site-foot a,
+footer a { color: var(--brand-surface); }
+.site-foot a:hover,
+footer a:hover,
+.foot-links a:hover,
+.foot-contact a:hover { color: var(--brand-blue); }
+.foot-title,
+.foot-brand .brand { color: var(--brand-white); }
+
+/* Remaining legacy hard-coded greys from earlier stylesheets */
+.proof-grid span,
+.about-copy p,
+.fact-list li,
+.about-link,
+.service-index p,
+.faq details p,
+.projects-head p { color: var(--brand-muted); }
+img,
+.location-cover,
+.location-image-placeholder,
+.carousel-count,
+.carousel-dot { background: var(--brand-surface); }
+.projects-carousel-bar button,
+.cta-discuss { background: var(--brand-white); color: var(--brand-navy); border-color: var(--brand-border); }
+.gallery-lightbox-close,
+.gallery-lightbox-nav { background: rgb(23 37 84 / .9); color: var(--brand-white); }
+.gallery-lightbox-caption { color: var(--brand-surface); }
+.leader-strip article::after { background: rgb(23 37 84 / .55); }
+.leader-strip span { color: var(--brand-surface); }
+.team-card-workers { background: var(--brand-white) !important; border-top-color: var(--brand-blue) !important; }
+.team-card-workers p { color: var(--brand-muted) !important; }
+.more-project-card,
+.project-more-visual,
+#projects-grid .more-project-card .view-gallery { color: var(--brand-navy); }
+
+/* Owner dashboard chrome (retains its own layout) */
+.owner-brand,
+.back-site { color: var(--brand-navy); }
+.login-card button,
+.dashboard-tabs button.active { background: var(--brand-blue); color: var(--brand-white); }

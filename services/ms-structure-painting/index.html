@@ -30,6 +30,9 @@
   <link rel="stylesheet" href="/assets/css/premium-desktop.css">
   <script src="/config.js"></script>
   <script defer src="/assets/js/site-components.js"></script>
+  <link rel="stylesheet" href="../../assets/css/theme-design2.css?v=20261218b">
+  <link rel="stylesheet" href="../../assets/css/refinement.css?v=20261218c">
+  <link rel="stylesheet" href="../../assets/css/mobile-redesign.css?v=20261218f">
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -38,6 +41,7 @@
       <a class="brand" href="/" aria-label="GCGW home"><img src="/assets/img/gcgw-logo.webp" width="46" height="46" alt="GCGW — Gopal Chavan Guniting Work"><span class="brand-copy"><strong>GCGW</strong><small>Gopal Chavan Guniting Work</small></span></a>
       <button class="menu-button" type="button" aria-label="Open menu" aria-expanded="false">Menu</button>
       <nav class="main-nav" aria-label="Main">
+        <button class="nav-close" type="button" aria-label="Close menu">×</button>
         <div class="desktop-nav">
           <a href="/">HOME</a>
           <div class="service-menu-wrap" data-service-menu data-open="false">
@@ -61,6 +65,21 @@
           <a href="/contact/">Contact</a>
         </div>
         <a href="/">HOME</a>
+        <a class="mobile-about-link" href="/#about">About Us</a>
+          <div class="mobile-services-group">
+            <a class="mobile-services-link" href="/services/">Services</a>
+            <button class="mobile-services-toggle" type="button" aria-expanded="false" aria-label="Toggle services menu">+</button>
+            <div class="mobile-services-menu" hidden>
+            <a href="/services/guniting/">Guniting</a>
+            <a href="/services/structural-repairs/">Structural repairs</a>
+            <a href="/services/concrete-rehabilitation/">Concrete rehabilitation</a>
+            <a href="/services/grouting-crack-treatment/">Grouting & crack treatment</a>
+            <a href="/services/specialised-civil-works/">Specialised civil works</a>
+            <a href="/services/soil-anchoring/">Soil anchoring</a>
+            <a href="/services/sand-blasting/">Sand blasting work</a>
+            <a href="/services/ms-structure-painting/">Painting of MS structures</a>
+            </div>
+          </div>
         <details class="nav-services"><summary>Services</summary><div class="services-menu">
           <a href="/services/guniting/">Guniting</a><a href="/services/structural-repairs/">Structural repairs</a>
           <a href="/services/concrete-rehabilitation/">Concrete rehabilitation</a><a href="/services/grouting-crack-treatment/">Grouting &amp; crack treatment</a>
@@ -76,6 +95,7 @@
       </nav>
     </div>
   </header>
+  <div class="nav-overlay" aria-hidden="true" hidden></div>
   <main id="main"><section class="page-hero"><div class="wrap"><p class="section-kicker">OUR SERVICES</p><h1>Painting of MS Structures</h1><p>Cleaning and protective painting of mild-steel structures, railings, gates and fabrication.</p></div></section><section class="page-section"><div class="wrap prose"><h2>Service overview</h2><p>Cleaning and protective painting of mild-steel structures, railings, gates and fabrication.</p><p>GCGW agrees the repair scope, access and safety measures before work starts, then carries out the method to the approved specification with finishing and curing treated as part of the work.</p><h3>Applications and use cases</h3><ul><li>Deteriorated concrete in occupied residential and commercial buildings.</li><li>Structural members requiring repair or strengthening after condition survey.</li><li>Slope protection, retaining faces and excavation support.</li></ul><h3>Work methodology</h3><p>Site inspection, technical assessment, written method statement, material and resource preparation, execution, quality inspection and handover.</p><h3>Technical considerations</h3><p>Detailed material specifications, equipment data and test procedures are not published here and require business review before publication.</p></div></section><section class="page-section page-section--surface"><div class="wrap"><p class="section-kicker">RELEVANT WORK</p><div class="gallery-strip"><img src="/gallery/navi-mumbai/navi-mumbai-photo-01.webp" alt="GCGW Painting of MS Structures site work" loading="lazy"></div></div></section><section class="page-section"><div class="wrap"><p class="section-kicker">RELATED PROJECTS</p><div class="card-grid"><a class="info-card" href="/projects/"><div class="info-card-body"><h3>Project portfolio</h3><p>View verified GCGW project locations and galleries.</p><span class="text-link-small">VIEW PROJECTS →</span></div></a></div></div></section><section class="cta-band"><div><h2>Arrange a free site inspection</h2><p>Our team will review your requirement and contact you to schedule a visit.</p></div><a class="btn btn-primary" href="/index.html#contact">FREE SITE INSPECTION →</a></section></main>
   <footer class="site-foot">
     <div class="wrap">
@@ -89,6 +109,7 @@
   <dialog id="vouch-popup" class="vouch-popup" aria-labelledby="vouch-popup-title" aria-describedby="vouch-popup-desc">
     <button class="vouch-popup-close" type="button" aria-label="Close Vouch promotion">×</button>
     <h2 id="vouch-popup-title">Have a Business? Meet Vouch.</h2>
+    <div class="vouch-mobile-copy"><strong>Discover Vouch</strong><span>A smarter collaborative workspace for businesses and accounting professionals.</span></div>
     <p id="vouch-popup-desc">Manage your business finances, collaborate with Chartered Accountants, and simplify your accounting operations with Vouch.</p>
     <ul class="vouch-audience" aria-label="Who Vouch is for"><li>Business Owners</li><li>Companies</li><li>Chartered Accountants</li></ul>
     <a class="btn btn-primary vouch-popup-cta" href="https://vouch-website-omega.vercel.app/" target="_blank" rel="noopener noreferrer">Explore Vouch</a>
@@ -123,5 +144,6 @@
       }
     })();
   </script>
+  <script src="../../assets/js/mobile-nav.js?v=20261218e" defer></script>
 </body>
 </html>
