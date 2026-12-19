@@ -1,0 +1,85 @@
+/* Website-wide visual polish — spacing, typography and component consistency.
+   Uses the existing Design 2 palette and fonts; no layout rewrites. */
+
+:root {
+  --section-pad: 64px;
+  --content-max: 1180px;
+  --card-pad: 20px 22px 24px;
+}
+
+/* Consistent section rhythm */
+.section { padding-block: var(--section-pad); }
+.page-section { padding-block: 56px; }
+.page-hero { padding: 56px var(--gutter) 40px; }
+.cta-band { padding-block: 56px; }
+
+/* Readable headings and paragraphs */
+h1, h2, h3 { line-height: 1.12; letter-spacing: -.02em; }
+h1 { font-size: clamp(2.4rem, 3.4vw, 3.4rem); }
+h2 { font-size: clamp(1.9rem, 2.6vw, 2.7rem); }
+h3 { font-weight: 700; }
+p { line-height: 1.6; }
+.page-hero h1,
+.section h2,
+.page-section h2 { max-width: 26ch; }
+.page-hero p,
+.about-copy p,
+.prose p,
+.info-card p,
+.project-desc { max-width: 68ch; }
+
+/* Cards and content blocks */
+.info-card,
+.person-card,
+.service-index li,
+.faq-item { border-color: #E5E7EB; border-radius: 3px; }
+.info-card-body { padding: var(--card-pad); }
+.info-card img,
+.project-card img,
+.person-photo img { object-fit: cover; }
+.info-card h3,
+.person-card h3 { margin-bottom: 8px; }
+.info-card p:last-child,
+.person-card p:last-child { margin-bottom: 0; }
+
+/* Balanced grids */
+.card-grid,
+.people-grid,
+.proof-grid { gap: 24px; }
+.section-head,
+.projects-head,
+.team-head,
+.process-head,
+.services-head { margin-bottom: 28px; }
+
+/* Buttons stay consistent without heavy effects */
+.btn,
+.button { border-radius: 2px; box-shadow: none; }
+.btn:hover,
+.button:hover { transform: none; }
+
+@media (max-width: 767px) {
+  :root { --section-pad: 48px; }
+  .section { padding-block: var(--section-pad); }
+  .page-section { padding-block: 44px; }
+  .page-hero { padding: 44px var(--gutter) 32px; }
+  .cta-band { padding-block: 44px; }
+  h1 { font-size: clamp(2rem, 8vw, 2.6rem); }
+  h2 { font-size: clamp(1.65rem, 7vw, 2.15rem); }
+  p { font-size: .95rem; line-height: 1.6; }
+  .page-hero p,
+  .about-copy p,
+  .prose p { max-width: none; }
+  .card-grid,
+  .people-grid,
+  .proof-grid { gap: 16px; }
+  .info-card-body { padding: 18px 18px 20px; }
+  .info-card img,
+  .project-card img { max-height: 240px; object-fit: cover; object-position: center 42%; }
+  .person-photo img { max-height: 260px; }
+  .section-head,
+  .projects-head,
+  .team-head,
+  .process-head,
+  .services-head { margin-bottom: 22px; }
+}

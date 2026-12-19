@@ -3,12 +3,14 @@
 
 .nav-close,
 .mobile-about-link,
-.mobile-services-group { display: none !important; }
+.mobile-services-group,
+.drawer-brand { display: none !important; }
 .nav-overlay,
 .vouch-mobile-copy { display: none; }
 
 @media (max-width: 960px) {
-  body.nav-open { overflow: hidden !important; }
+  body.nav-open,
+  body.nav-open:has(#vouch-popup[open]) { overflow: hidden !important; }
 
   /* Header */
   .site-head,
@@ -58,6 +60,18 @@
     max-height: none;
   }
   .main-nav.open { transform: translateX(0); }
+  .drawer-brand {
+    display: flex !important;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    padding: 0 0 16px;
+    border-bottom: 1px solid var(--brand-border);
+  }
+  .drawer-brand img { width: 40px; height: 40px; object-fit: contain; }
+  .drawer-brand span { display: grid; gap: 2px; }
+  .drawer-brand strong { color: var(--brand-navy); font-family: var(--font-display); font-size: 1.4rem; line-height: 1; letter-spacing: .08em; }
+  .drawer-brand small { color: var(--brand-muted); font-size: .6rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
   .nav-close {
     display: grid !important;
     place-items: center;
@@ -80,15 +94,15 @@
   .mobile-about-link {
     display: block !important;
     width: 100%;
-    min-height: 48px;
-    padding: 13px 4px;
+    min-height: 52px;
+    padding: 14px 4px;
     margin: 0;
     border: 0;
     border-bottom: 1px solid var(--brand-border);
     border-radius: 0;
     background: transparent;
     color: var(--brand-navy);
-    font-size: .98rem;
+    font-size: 1rem;
     font-weight: 600;
     text-align: left;
     text-transform: none;
@@ -137,12 +151,13 @@
   }
   .main-nav .nav-cta { background: var(--brand-blue); color: #fff !important; }
   .main-nav .nav-vouch { background: #fff; border: 1px solid var(--brand-blue); color: var(--brand-blue) !important; }
+  /* Transparent dismiss layer: no visible tint over the website. */
   .nav-overlay {
     display: block;
     position: fixed;
     inset: 0;
     z-index: 100;
-    background: rgb(23 37 84 / .45);
+    background: transparent;
   }
   .nav-overlay[hidden] { display: none; }
 
@@ -240,50 +255,41 @@
   .hero-panel .hero-lead:not(.hero-lead--mobile) { display: none; }
   .hero-actions .btn { width: 100%; min-height: 48px; }
   .proof-grid {
-    display: block;
-    position: relative;
-    min-height: 320px;
-    padding: 26px 0 6px;
-  }
-  .proof-grid li {
-    position: relative;
-    display: flex;
-    align-items: baseline;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
-    min-height: 68px;
     padding: 0;
     margin: 0;
-    border: 0;
   }
-  .proof-grid li::before {
-    content: "";
-    position: absolute;
-    left: -10px;
-    top: 12px;
-    width: 58px;
-    height: 58px;
-    border-radius: 50%;
-    background: rgb(36 87 214 / .08);
-    z-index: -1;
+  .proof-grid li {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    min-width: 0;
+    min-height: 96px;
+    padding: 16px 14px;
+    margin: 0;
+    border: 1px solid var(--brand-border);
+    border-radius: 2px;
+    background: #fff;
   }
+  .proof-grid li::before { display: none; }
   .proof-grid strong {
+    display: block;
     color: var(--brand-navy);
     font-family: var(--font-display);
-    font-size: clamp(3rem, 13vw, 4.4rem);
+    font-size: clamp(2.2rem, 10vw, 3rem);
     line-height: 1;
-    letter-spacing: -.04em;
+    letter-spacing: -.03em;
   }
   .proof-grid span {
     display: block;
-    max-width: 15ch;
+    max-width: none;
     color: var(--brand-muted);
-    font-size: .82rem;
+    font-size: .8rem;
     line-height: 1.35;
   }
-  .proof-grid li:nth-child(1) { margin-left: 0; }
-  .proof-grid li:nth-child(2) { margin-left: 30%; margin-top: -10px; }
-  .proof-grid li:nth-child(3) { margin-left: 8%; margin-top: -6px; }
-  .proof-grid li:nth-child(4) { margin-left: 38%; margin-top: -12px; }
   .about-grid { grid-template-columns: 1fr; gap: 24px; }
   .about-copy p { max-width: none; }
 
@@ -377,6 +383,7 @@
 }
 
 @media (max-width: 360px) {
+  .proof-grid { grid-template-columns: 1fr; }
   .brand-copy strong { font-size: 1.1rem; }
   .vouch-popup { right: 12px !important; width: calc(100vw - 24px); }
 }
