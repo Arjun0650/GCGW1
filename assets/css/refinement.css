@@ -28,14 +28,6 @@
 .services-head p { margin: 0; max-width: 62ch; }
 .services-intro { margin-bottom: 0; }
 
-/* Hero: photograph subtly visible through the light panel */
-.hero-panel { background: rgb(255 255 255 / .9); }
-.hero-panel .kicker { margin-bottom: 14px; }
-.hero-panel h1 { margin-bottom: 14px; }
-.hero-lead { margin-bottom: 24px; }
-.hero-actions { gap: 10px; }
-.hero-actions .btn { min-height: 46px; }
-
 /* Buttons and interactive elements */
 .btn,
 .button,
@@ -124,7 +116,7 @@ a:hover { transition: color .18s ease, border-color .18s ease, background-color 
   width: 11px;
   height: 11px;
   border-radius: 50%;
-  background: #fff;
+  background: #FFFFFF;
   border: 2px solid var(--brand-blue);
   z-index: 1;
 }
@@ -134,9 +126,9 @@ a:hover { transition: color .18s ease, border-color .18s ease, background-color 
 
 /* Projects: featured project + three-column editorial gallery */
 .page-projects .filter-bar { margin: 22px 0 28px; gap: 8px; }
-.page-projects .filter-bar button { min-height: 38px; padding: 8px 14px; border-color: var(--brand-border); background: #fff; color: var(--brand-navy); border-radius: 2px; }
-.page-projects .filter-bar button.active { background: var(--brand-navy); color: #fff; border-color: var(--brand-navy); }
-.page-projects .filter-bar button:hover { background: var(--brand-blue); border-color: var(--brand-blue); color: #fff; }
+.page-projects .filter-bar button { min-height: 38px; padding: 8px 14px; border-color: var(--brand-border); background: #FFFFFF; color: var(--brand-navy); border-radius: 2px; }
+.page-projects .filter-bar button.active { background: var(--brand-navy); color: #FFFFFF; border-color: var(--brand-navy); }
+.page-projects .filter-bar button:hover { background: var(--brand-blue); border-color: var(--brand-blue); color: #FFFFFF; }
 .page-projects [data-project-grid] { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 22px; }
 .page-projects [data-project-grid] > .info-card { margin: 0; border: 1px solid var(--brand-border); border-top: 0; box-shadow: none; overflow: hidden; }
 .page-projects [data-project-grid] > .info-card img { aspect-ratio: 4 / 3; object-fit: cover; transition: transform .25s ease; }
@@ -243,7 +235,7 @@ a:hover { transition: color .18s ease, border-color .18s ease, background-color 
 .contact-facts strong { color: var(--brand-navy); }
 .enquiry-form {
   padding: 30px 32px 32px;
-  background: #fff;
+  background: #FFFFFF;
   border: 1px solid var(--brand-border);
   border-radius: 2px;
 }
@@ -258,7 +250,7 @@ a:hover { transition: color .18s ease, border-color .18s ease, background-color 
   min-height: var(--field-height);
   margin-top: 6px;
   padding: 10px 12px;
-  background: #fff;
+  background: #FFFFFF;
   border: 1px solid var(--brand-border);
   border-radius: 2px;
   color: var(--brand-ink);
@@ -284,20 +276,20 @@ a:hover { transition: color .18s ease, border-color .18s ease, background-color 
 .site-foot .foot-links,
 .site-foot .foot-contact { display: grid; gap: 8px; }
 .site-foot .foot-links a,
-.site-foot .foot-contact a { color: #E2E8F0; }
+.site-foot .foot-contact a { color: #F6F6F4; }
 .site-foot .foot-links a:hover,
-.site-foot .foot-contact a:hover { color: #3B82F6; }
+.site-foot .foot-contact a:hover { color: #234766; }
 .site-foot .foot-title,
 .site-foot .foot-motto,
 .site-foot .brand-copy strong { color: #FFFFFF; }
 .site-foot address,
 .site-foot .foot-address,
-.site-foot .foot-address a { color: #CBD5E1; }
-.site-foot .foot-address a:hover { color: #3B82F6; }
-.site-foot .foot-bottom { border-top: 1px solid #475569; }
-.site-foot .foot-bottom span { color: #CBD5E1; }
-.site-foot .owner-access { color: #E2E8F0; }
-.site-foot .owner-access:hover { color: #3B82F6; }
+.site-foot .foot-address a { color: #F6F6F4; }
+.site-foot .foot-address a:hover { color: #234766; }
+.site-foot .foot-bottom { border-top: 1px solid #555555; }
+.site-foot .foot-bottom span { color: #F6F6F4; }
+.site-foot .owner-access { color: #F6F6F4; }
+.site-foot .owner-access:hover { color: #234766; }
 
 /* Subtle scroll reveal where the browser supports view timelines */
 @supports (animation-timeline: view()) {
@@ -349,5 +341,4 @@ a:hover { transition: color .18s ease, border-color .18s ease, background-color 
   .page-team .portrait-card:nth-child(n+3) { grid-template-columns: 1fr; gap: 0; }
   .enquiry-form { padding: 22px 20px 24px; }
   .enquiry-row { grid-template-columns: 1fr; gap: 10px; }
-  .hero-panel { background: rgb(255 255 255 / .92); }
 }

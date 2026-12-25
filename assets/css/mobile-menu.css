@@ -4,7 +4,8 @@
 .mobile-menu-root { display: none; }
 
 @media (max-width: 767px) {
-  .mobile-menu-root { display: block; }
+  /* Let the sticky header participate directly in body layout. */
+  .mobile-menu-root { display: contents; }
 
   /* Hide the legacy navigation chrome on mobile only. */
   .site-head,
@@ -12,9 +13,10 @@
   .main-nav,
   .nav-overlay { display: none !important; }
 
-  body {
-    padding-top: 64px !important;
-  }
+  /* Keep anchor targets clear of the sticky header after hash navigation. */
+  section[id] { scroll-margin-top: calc(64px + env(safe-area-inset-top) + 12px); }
+
+  /* Sticky header in normal flow avoids iOS Safari's fixed-header viewport gap. */
   body.mm-open,
   body.mm-open:has(#vouch-popup[open]) {
     overflow: hidden !important;
@@ -22,39 +24,39 @@
 
   /* Dedicated mobile header */
   .mm-header {
-    position: fixed;
-    inset: 0 0 auto 0;
+    position: sticky;
+    top: 0;
     z-index: 900;
-    height: 64px;
+    height: calc(64px + env(safe-area-inset-top));
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    padding: 0 18px;
+    padding: env(safe-area-inset-top) 18px 0;
     background: #FFFFFF;
-    border-bottom: 1px solid #E5E7EB;
+    border-bottom: 1px solid #F6F6F4;
   }
   .mm-brand {
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    color: #172554;
+    color: #234766;
     text-decoration: none;
   }
   .mm-brand img { width: 40px; height: 40px; object-fit: contain; }
   .mm-brand span { display: grid; gap: 1px; }
   .mm-brand strong { font-family: "Barlow Condensed", "Arial Narrow", Arial, sans-serif; font-size: 1.4rem; line-height: 1; letter-spacing: .08em; }
-  .mm-brand small { font-size: .58rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #64748B; }
+  .mm-brand small { font-size: .58rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #555555; }
   .mm-hamburger {
     display: inline-grid;
     place-items: center;
     width: 46px;
     height: 46px;
     padding: 0;
-    border: 1px solid #172554;
+    border: 1px solid #234766;
     border-radius: 2px;
     background: #FFFFFF;
-    color: #172554;
+    color: #234766;
     cursor: pointer;
   }
   .mm-hamburger span,
@@ -63,7 +65,7 @@
     display: block;
     width: 20px;
     height: 2px;
-    background: #172554;
+    background: #234766;
   }
   .mm-hamburger span { position: relative; }
   .mm-hamburger span::before,
@@ -84,12 +86,14 @@
     overscroll-behavior: contain;
     opacity: 0;
     visibility: hidden;
+    pointer-events: none;
     transform: translateY(-10px);
     transition: opacity .22s ease, transform .22s ease, visibility .22s;
   }
   .mm-panel.is-open {
     opacity: 1;
     visibility: visible;
+    pointer-events: auto;
     transform: none;
   }
   .mm-panel-top {
@@ -99,7 +103,7 @@
     min-height: 48px;
     margin-bottom: 18px;
     padding-bottom: 14px;
-    border-bottom: 1px solid #E5E7EB;
+    border-bottom: 1px solid #F6F6F4;
   }
   .mm-panel-top .mm-brand img { width: 34px; height: 34px; }
   .mm-panel-top .mm-brand strong { font-size: 1.2rem; }
@@ -109,10 +113,10 @@
     width: 44px;
     height: 44px;
     padding: 0;
-    border: 1px solid #E5E7EB;
+    border: 1px solid #F6F6F4;
     border-radius: 2px;
     background: #FFFFFF;
-    color: #172554;
+    color: #234766;
     font-size: 1.6rem;
     line-height: 1;
     cursor: pointer;
@@ -129,19 +133,19 @@
     min-height: 56px;
     padding: 14px 2px;
     border: 0;
-    border-bottom: 1px solid #E5E7EB;
-    color: #171717;
+    border-bottom: 1px solid #F6F6F4;
+    color: #111111;
     font-family: "Inter", system-ui, sans-serif;
     font-size: 1.1rem;
     font-weight: 600;
     text-decoration: none;
   }
   .mm-nav > a:hover,
-  .mm-services-link:hover { color: #2457D6; }
+  .mm-services-link:hover { color: #234766; }
   .mm-services {
     display: grid;
     grid-template-columns: 1fr 48px;
-    border-bottom: 1px solid #E5E7EB;
+    border-bottom: 1px solid #F6F6F4;
   }
   .mm-services-link { border-bottom: 0; }
   .mm-services-toggle {
@@ -149,9 +153,9 @@
     place-items: center;
     width: 48px;
     border: 0;
-    border-left: 1px solid #E5E7EB;
+    border-left: 1px solid #F6F6F4;
     background: transparent;
-    color: #2457D6;
+    color: #234766;
     font-size: 1.5rem;
     line-height: 1;
     cursor: pointer;
@@ -161,13 +165,13 @@
   .mm-services-menu a {
     display: block;
     padding: 11px 2px;
-    border-left: 2px solid #E5E7EB;
+    border-left: 2px solid #F6F6F4;
     padding-left: 12px;
-    color: #64748B;
+    color: #555555;
     font-size: .95rem;
     text-decoration: none;
   }
-  .mm-services-menu a:hover { color: #2457D6; border-left-color: #2457D6; }
+  .mm-services-menu a:hover { color: #234766; border-left-color: #234766; }
   .mm-cta {
     display: flex;
     align-items: center;
@@ -176,7 +180,7 @@
     margin-top: 22px;
     padding: 14px 18px;
     border-radius: 2px;
-    background: #2457D6;
+    background: #234766;
     color: #FFFFFF !important;
     font-size: .82rem;
     font-weight: 800;
@@ -184,20 +188,20 @@
     text-transform: uppercase;
     text-decoration: none;
   }
-  .mm-cta:hover { background: #1D4ED8; }
+  .mm-cta:hover { background: #1A354D; }
   .mm-vouch {
     display: flex;
     align-items: center;
     justify-content: center;
     min-height: 50px;
     margin-top: 10px;
-    border: 1px solid #2457D6;
+    border: 1px solid #234766;
     border-radius: 2px;
-    color: #2457D6;
+    color: #234766;
     font-size: .82rem;
     font-weight: 700;
     text-decoration: none;
   }
-  .mm-vouch:hover { background: #2457D6; color: #FFFFFF; }
-  :focus-visible { outline: 2px solid #2457D6; outline-offset: 2px; }
+  .mm-vouch:hover { background: #234766; color: #FFFFFF; }
+  :focus-visible { outline: 2px solid #234766; outline-offset: 2px; }
 }

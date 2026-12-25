@@ -1,0 +1,45 @@
+/* Mobile navigation visibility: white panel with high-contrast dark links.
+   No layout or branding changes — only ensures links are never white-on-white. */
+
+@media (max-width: 767px) {
+  .mm-panel, .mm-panel.is-open { background: #FFFFFF; color: #111111; }
+  .mm-panel.is-open { opacity: 1; visibility: visible; }
+
+  .mm-panel .mm-nav > a,
+  .mm-panel .mm-nav a,
+  .mm-panel .mm-services-link,
+  .mm-panel .mm-services-toggle,
+  .mm-panel .mm-services-menu a {
+    color: #111111;
+    visibility: visible;
+    opacity: 1;
+    position: relative;
+    z-index: 1;
+  }
+  .mm-panel .mm-nav > a:hover,
+  .mm-panel .mm-services-link:hover,
+  .mm-panel .mm-services-menu a:hover { color: #234766; }
+  .mm-panel .mm-nav > a.active,
+  .mm-panel .mm-nav a[aria-current="page"] { border-bottom-color: #E87722; }
+
+  .mm-panel .mm-close { background: #FFFFFF; color: #111111; }
+  .mm-panel .mm-cta { background: #234766; color: #FFFFFF; }
+  .mm-panel .mm-vouch { background: #FFFFFF; color: #234766; border-color: #234766; }
+  .mm-panel .mm-vouch:hover { background: #234766; color: #FFFFFF; }
+  .mm-panel {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    max-height: 100dvh;
+  }
+  body.mm-open { overflow: hidden !important; }
+}
+
+@media (min-width: 768px) and (max-width: 960px) {
+  body:has(.main-nav.open) { overflow: hidden; }
+  .main-nav, .main-nav.open { background: #FFFFFF; color: #111111; }
+  .main-nav a { color: #234766; }
+  .main-nav .nav-vouch { background: #111111; border-color: #111111; color: #FFFFFF !important; }
+  body:has(.main-nav.open) .site-head { z-index: 200; }
+  body:has(.main-nav.open) .cta-float { opacity: 0; pointer-events: none; }
+}

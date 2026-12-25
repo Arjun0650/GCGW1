@@ -35,11 +35,11 @@
   <link rel="stylesheet" href="project-locations.css?v=20261115-palette">
   <link rel="stylesheet" href="location-gallery.css?v=20261116-gallery">
   <link rel="stylesheet" href="owner-dashboard.css?v=20261115-palette">
-  <link rel="stylesheet" href="dialog-overlay.css?v=20261022-fixed-dialogs">
-  <link rel="stylesheet" href="assets/css/site.css?v=20261213-images">
+  <link rel="stylesheet" href="dialog-overlay.css?v=20261225-scroll">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261225-scroll">
   <link rel="stylesheet" href="assets/css/stage3.css?v=20261211-enquiry">
   <link rel="stylesheet" href="assets/css/premium-desktop.css?v=20261216-cleanup2">
-  <link rel="stylesheet" href="assets/css/hero-mobile.css?v=20261115-hero">
+  <link rel="stylesheet" href="assets/css/hero-mobile.css?v=20261225-shade">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -128,12 +128,19 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="assets/css/theme-design2.css?v=20261218b">
-  <link rel="stylesheet" href="assets/css/refinement.css?v=20261218c">
-  <link rel="stylesheet" href="assets/css/mobile-redesign.css?v=20261218h">
-  <link rel="stylesheet" href="assets/css/mobile-menu.css?v=20261219c">
+  <link rel="stylesheet" href="assets/css/theme-design2.css?v=20261225-shade">
+  <link rel="stylesheet" href="assets/css/refinement.css?v=20261225-hero">
+  <link rel="stylesheet" href="assets/css/mobile-redesign.css?v=20261225-shade">
+  <link rel="stylesheet" href="assets/css/mobile-menu.css?v=20261224-fix2">
   <link rel="stylesheet" href="assets/css/visual-polish.css?v=20261219">
   <link rel="stylesheet" href="assets/css/layout-alignment.css?v=20261219">
+  <link rel="stylesheet" href="assets/css/stats-mobile.css?v=20261225-hero">
+  <link rel="stylesheet" href="assets/css/mobile-pages.css?v=20261224">
+  <link rel="stylesheet" href="assets/css/hero-overlay.css?v=20261225-shade">
+  <link rel="stylesheet" href="assets/css/color-palette.css?v=20261225-vis">
+  <link rel="stylesheet" href="assets/css/stats-hang.css?v=20261225-hang">
+  <link rel="stylesheet" href="assets/css/cta-dock.css?v=20261225-vis">
+  <link rel="stylesheet" href="assets/css/mobile-menu-visibility.css?v=20261225-scroll">
 </head>
 <body id="top" class="has-mobile-cta">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -171,7 +178,7 @@
           <a href="/contact/">Contact</a>
         </div>
         <a href="/">HOME</a>
-        <a class="mobile-about-link" href="/#about">About Us</a>
+        <a class="mobile-about-link" href="/about/">About Us</a>
           <div class="mobile-services-group">
             <a class="mobile-services-link" href="/services/">Services</a>
             <button class="mobile-services-toggle" type="button" aria-expanded="false" aria-label="Toggle services menu">+</button>
@@ -217,24 +224,9 @@
           srcset="assets/img/hero-site-480.webp?v=20261115-hero 480w, assets/img/hero-site-768.webp?v=20261115-hero 768w, assets/img/hero-site-960.webp?v=20261115-hero 960w, assets/img/hero-site.webp?v=20261115-hero 1280w"
           sizes="100vw" width="1280" height="576" alt="A GCGW worker spraying gunite onto a slope at a Navi Mumbai site" fetchpriority="high" decoding="async">
         <p class="hero-quote">Integrity &amp; Perfection.</p>
-        <figcaption>Guniting · Structural repair · Civil works</figcaption>
       </figure>
-      <div class="hero-panel">
-        <p class="kicker" data-stat-suffix="years" data-suffix=" years of experience">15+ years of experience</p>
-        <h1 id="hero-title">Guniting and Structural Repair Contractors</h1>
-        <p class="hero-lead">Specialized concrete repair, rehabilitation and structural strengthening solutions for residential, commercial, industrial and infrastructure projects worldwide.</p>
-        <p class="hero-lead hero-lead--mobile">Specialized concrete repair, rehabilitation and structural strengthening solutions for residential, commercial, industrial and infrastructure projects worldwide.</p>
-        <ul class="hero-trust" aria-label="GCGW at a glance">
-          <li>15+ years</li>
-          <li>150+ skilled workers</li>
-          <li>8 services</li>
-        </ul>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#contact" data-open-inquiry>Get a free site inspection</a>
-          <a class="btn btn-light hero-call" href="tel:+919398577232">Call now</a>
-          <a class="btn btn-light hero-more" href="#projects">View our work</a>
-        </div>
-      </div>
+      <h1 id="hero-title" class="sr-only">Guniting and Structural Repair Contractors</h1>
+      <div class="hero-statement"><span>STRONGER</span><span>EVERY LAYER</span></div>
     </section>
 
     <section class="proof" aria-label="GCGW at a glance">
@@ -242,7 +234,7 @@
         <ul class="proof-grid">
           <li><strong data-stat="workers">150+</strong><span>Skilled site workers</span></li>
           <li><strong data-stat="services">8</strong><span>Specialised services</span></li>
-          <li><strong data-stat="years">15+</strong><span>Years of experience</span></li>
+          <li><strong data-stat="years">19+</strong><span>Years of experience</span></li>
           <li><strong data-stat="locations">7</strong><span>Project locations</span></li>
         </ul>
       </div>
@@ -278,14 +270,14 @@
           <p>Every project begins with the condition of the structure and the cause of the deterioration. The method follows from that, not from a standard rate card.</p>
         </div>
         <ol class="service-index">
-          <li><span class="service-num">01</span><h3><a href="#services">Guniting</a></h3><p>Pneumatically applied mortar for strengthening, re-profiling and repairing damaged concrete surfaces.</p><span class="service-arrow" aria-hidden="true">→</span></li>
-          <li><span class="service-num">02</span><h3><a href="#services">Structural repairs</a></h3><p>Repair of cracked, spalled and deteriorated structural members after an on-site condition survey.</p><span class="service-arrow" aria-hidden="true">→</span></li>
-          <li><span class="service-num">03</span><h3><a href="#services">Concrete rehabilitation</a></h3><p>Removing damaged concrete, treating reinforcement, rebuilding the section and protecting the repaired surface.</p><span class="service-arrow" aria-hidden="true">→</span></li>
-          <li><span class="service-num">04</span><h3><a href="#services">Grouting &amp; crack treatment</a></h3><p>Cementitious or epoxy grouting for voids, honeycombing and cracks, selected to suit the defect.</p><span class="service-arrow" aria-hidden="true">→</span></li>
-          <li><span class="service-num">05</span><h3><a href="#services">Specialised civil works</a></h3><p>Retaining structures, jacketing and site-specific civil work planned around live buildings and access limits.</p><span class="service-arrow" aria-hidden="true">→</span></li>
-          <li><span class="service-num">06</span><h3><a href="#services">Soil anchoring</a></h3><p>Rock bolting and anchoring with mesh and sprayed concrete for slopes and excavation faces.</p><span class="service-arrow" aria-hidden="true">→</span></li>
-          <li><span class="service-num">07</span><h3><a href="#services">Sand blasting work</a></h3><p>Surface preparation of concrete and steel before repair, coating or painting.</p><span class="service-arrow" aria-hidden="true">→</span></li>
-          <li><span class="service-num">08</span><h3><a href="#services">Painting of MS structures</a></h3><p>Cleaning and protective painting of mild-steel structures, railings, gates and fabrication.</p><span class="service-arrow" aria-hidden="true">→</span></li>
+          <li><span class="service-num">01</span><h3><a href="/services/guniting/">Guniting</a></h3><p>Pneumatically applied mortar for strengthening, re-profiling and repairing damaged concrete surfaces.</p><span class="service-arrow" aria-hidden="true">→</span></li>
+          <li><span class="service-num">02</span><h3><a href="/services/structural-repairs/">Structural repairs</a></h3><p>Repair of cracked, spalled and deteriorated structural members after an on-site condition survey.</p><span class="service-arrow" aria-hidden="true">→</span></li>
+          <li><span class="service-num">03</span><h3><a href="/services/concrete-rehabilitation/">Concrete rehabilitation</a></h3><p>Removing damaged concrete, treating reinforcement, rebuilding the section and protecting the repaired surface.</p><span class="service-arrow" aria-hidden="true">→</span></li>
+          <li><span class="service-num">04</span><h3><a href="/services/grouting-crack-treatment/">Grouting &amp; crack treatment</a></h3><p>Cementitious or epoxy grouting for voids, honeycombing and cracks, selected to suit the defect.</p><span class="service-arrow" aria-hidden="true">→</span></li>
+          <li><span class="service-num">05</span><h3><a href="/services/specialised-civil-works/">Specialised civil works</a></h3><p>Retaining structures, jacketing and site-specific civil work planned around live buildings and access limits.</p><span class="service-arrow" aria-hidden="true">→</span></li>
+          <li><span class="service-num">06</span><h3><a href="/services/soil-anchoring/">Soil anchoring</a></h3><p>Rock bolting and anchoring with mesh and sprayed concrete for slopes and excavation faces.</p><span class="service-arrow" aria-hidden="true">→</span></li>
+          <li><span class="service-num">07</span><h3><a href="/services/sand-blasting/">Sand blasting work</a></h3><p>Surface preparation of concrete and steel before repair, coating or painting.</p><span class="service-arrow" aria-hidden="true">→</span></li>
+          <li><span class="service-num">08</span><h3><a href="/services/ms-structure-painting/">Painting of MS structures</a></h3><p>Cleaning and protective painting of mild-steel structures, railings, gates and fabrication.</p><span class="service-arrow" aria-hidden="true">→</span></li>
         </ol>
       </div>
     </section>
@@ -354,43 +346,43 @@
             <button class="location-cover" type="button" data-gallery="location-0" aria-label="Open Andhra Pradesh gallery">
               <img src="gallery/andhra-pradesh/andhra-pradesh-photo-01-thumb.webp" width="480" height="360" alt="GCGW project work in Andhra Pradesh" loading="lazy" decoding="async">
             </button>
-            <div class="project-body"><span class="project-meta">Project location</span><h3>Andhra Pradesh</h3><button class="view-gallery" type="button" data-gallery="location-0">View gallery <span aria-hidden="true">→</span></button></div>
+            <div class="project-body"><span class="project-meta">Project location</span><h3>Andhra Pradesh</h3><button class="view-gallery" type="button" data-gallery="location-0" aria-label="View gallery for Andhra Pradesh">View gallery <span aria-hidden="true">→</span></button></div>
           </article>
           <article class="project-card location-card">
             <button class="location-cover" type="button" data-gallery="location-1" aria-label="Open Karnataka gallery">
               <img class="cover-portrait" src="gallery/karnataka/karnataka-photo-01-thumb.webp" width="480" height="1043" alt="GCGW project work in Karnataka" loading="lazy" decoding="async">
             </button>
-            <div class="project-body"><span class="project-meta">Project location</span><h3>Karnataka</h3><button class="view-gallery" type="button" data-gallery="location-1">View gallery <span aria-hidden="true">→</span></button></div>
+            <div class="project-body"><span class="project-meta">Project location</span><h3>Karnataka</h3><button class="view-gallery" type="button" data-gallery="location-1" aria-label="View gallery for Karnataka">View gallery <span aria-hidden="true">→</span></button></div>
           </article>
           <article class="project-card location-card">
             <button class="location-cover" type="button" data-gallery="location-2" aria-label="Open Mumbai gallery">
               <img src="gallery/mumbai/mumbai-photo-03-thumb.webp" width="480" height="270" alt="GCGW project work in Mumbai" loading="lazy" decoding="async">
             </button>
-            <div class="project-body"><span class="project-meta">Project location</span><h3>Mumbai</h3><button class="view-gallery" type="button" data-gallery="location-2">View gallery <span aria-hidden="true">→</span></button></div>
+            <div class="project-body"><span class="project-meta">Project location</span><h3>Mumbai</h3><button class="view-gallery" type="button" data-gallery="location-2" aria-label="View gallery for Mumbai">View gallery <span aria-hidden="true">→</span></button></div>
           </article>
           <article class="project-card location-card">
             <button class="location-cover" type="button" data-gallery="location-3" aria-label="Open Navi Mumbai gallery">
               <img src="gallery/navi-mumbai/navi-mumbai-photo-01-thumb.webp" width="480" height="216" alt="GCGW project work in Navi Mumbai" loading="lazy" decoding="async">
             </button>
-            <div class="project-body"><span class="project-meta">Project location</span><h3>Navi Mumbai</h3><button class="view-gallery" type="button" data-gallery="location-3">View gallery <span aria-hidden="true">→</span></button></div>
+            <div class="project-body"><span class="project-meta">Project location</span><h3>Navi Mumbai</h3><button class="view-gallery" type="button" data-gallery="location-3" aria-label="View gallery for Navi Mumbai">View gallery <span aria-hidden="true">→</span></button></div>
           </article>
           <article class="project-card location-card">
             <button class="location-cover" type="button" data-gallery="location-4" aria-label="Open Odisha gallery">
               <img src="gallery/odisha/odisha-photo-03-thumb.webp" width="480" height="361" alt="GCGW project work in Odisha" loading="lazy" decoding="async">
             </button>
-            <div class="project-body"><span class="project-meta">Project location</span><h3>Odisha</h3><button class="view-gallery" type="button" data-gallery="location-4">View gallery <span aria-hidden="true">→</span></button></div>
+            <div class="project-body"><span class="project-meta">Project location</span><h3>Odisha</h3><button class="view-gallery" type="button" data-gallery="location-4" aria-label="View gallery for Odisha">View gallery <span aria-hidden="true">→</span></button></div>
           </article>
           <article class="project-card location-card">
             <button class="location-cover" type="button" data-gallery="location-5" aria-label="Open Pune gallery">
               <img src="gallery/pune/pune-photo-02-thumb.webp" width="480" height="270" alt="GCGW project work in Pune" loading="lazy" decoding="async">
             </button>
-            <div class="project-body"><span class="project-meta">Project location</span><h3>Pune</h3><button class="view-gallery" type="button" data-gallery="location-5">View gallery <span aria-hidden="true">→</span></button></div>
+            <div class="project-body"><span class="project-meta">Project location</span><h3>Pune</h3><button class="view-gallery" type="button" data-gallery="location-5" aria-label="View gallery for Pune">View gallery <span aria-hidden="true">→</span></button></div>
           </article>
           <article class="project-card location-card">
             <button class="location-cover" type="button" data-gallery="location-6" aria-label="Open Telangana gallery">
               <img src="gallery/telangana/telangana-photo-01-thumb.webp" width="480" height="480" alt="GCGW project work in Telangana" loading="lazy" decoding="async">
             </button>
-            <div class="project-body"><span class="project-meta">Project location</span><h3>Telangana</h3><button class="view-gallery" type="button" data-gallery="location-6">View gallery <span aria-hidden="true">→</span></button></div>
+            <div class="project-body"><span class="project-meta">Project location</span><h3>Telangana</h3><button class="view-gallery" type="button" data-gallery="location-6" aria-label="View gallery for Telangana">View gallery <span aria-hidden="true">→</span></button></div>
           </article>
           <article class="project-card more-project-card">
             <div class="project-more-visual" aria-hidden="true"><span>Across India</span></div>
@@ -463,8 +455,8 @@
             <div class="exec-copy">
               <p class="exec-label">CEO PROFILE</p>
               <h3>Gopal Chavan</h3>
-              <p class="exec-role">Founder | 15+ Years of Experience</p>
-              <p class="exec-intro">With over 15 years of experience in the civil engineering industry, Gopal Chavan leads GCGW with a strong commitment to quality, reliability and customer satisfaction. He believes every project should reflect engineering excellence, dependable execution and lasting value.</p>
+              <p class="exec-role">Founder | 19+ Years of Experience</p>
+              <p class="exec-intro">With 19+ years of experience in the civil engineering industry, Gopal Chavan leads GCGW with a strong commitment to quality, reliability and customer satisfaction. He believes every project should reflect engineering excellence, dependable execution and lasting value.</p>
               <blockquote class="exec-quote"><p>“Strong foundations, disciplined execution and quality workmanship are the building blocks of lasting engineering.”</p></blockquote>
             </div>
           </article>
@@ -803,8 +795,10 @@
   <script src="gallery-media.js?v=20261216-cleanup"></script>
   <script src="gallery-runtime.js?v=20261116-gallery"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script defer src="app.js?v=20261216-cleanup"></script>
+  <script defer src="app.js?v=20261225-menu"></script>
   
-  <script src="assets/js/mobile-menu.js?v=20261219" defer></script>
+  <script src="assets/js/mobile-menu.js?v=20261224-about" defer></script>
+  <script src="assets/js/stats-hang.js?v=20261225-v2" defer></script>
+  <script src="assets/js/cta-dock.js?v=20261225-v2" defer></script>
 </body>
 </html>

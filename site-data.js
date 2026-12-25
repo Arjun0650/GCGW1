@@ -1,7 +1,7 @@
 window.GCGW_SITE = {
   // The brief's 20.3k projects-completed figure is withheld until the owner confirms it.
   stats: {
-    years: '15+',
+    years: '19+',
     workers: '150+',
     services: '8',
     locations: '7'

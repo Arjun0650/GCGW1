@@ -1,6 +1,8 @@
 /* Keep every pop-up in the viewport instead of letting it become part of page flow. */
 html:has(dialog[open]) { scroll-behavior: auto; }
-body:has(dialog[open]) { overflow: hidden; }
+/* Lock background scroll only for true modal dialogs; the non-modal Vouch
+   promotion card must leave the page freely scrollable. */
+body:has(dialog[open]:not(#vouch-popup)) { overflow: hidden; }
 
 dialog[open] {
   position: fixed !important;

@@ -22,14 +22,14 @@
       <a class="mm-brand" href="/" aria-label="GCGW home">${logo}</a>
       <button class="mm-hamburger" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mm-panel"><span aria-hidden="true"></span></button>
     </header>
-    <div class="mm-panel" id="mm-panel" role="dialog" aria-modal="true" aria-label="Site navigation" aria-hidden="true">
+    <div class="mm-panel" id="mm-panel" role="dialog" aria-modal="true" aria-label="Site navigation" aria-hidden="true" inert>
       <div class="mm-panel-top">
         <span class="mm-brand" aria-hidden="true">${logo}</span>
         <button class="mm-close" type="button" aria-label="Close navigation">×</button>
       </div>
       <nav class="mm-nav" aria-label="Mobile navigation">
         <a href="/">Home</a>
-        <a href="/#about">About Us</a>
+        <a href="/about/">About Us</a>
         <div class="mm-services">
           <a class="mm-services-link" href="/services/">Services</a>
           <button class="mm-services-toggle" type="button" aria-label="Toggle services submenu" aria-expanded="false" aria-controls="mm-services-menu">+</button>
@@ -45,7 +45,7 @@
         <a class="mm-vouch" href="https://vouch-website-omega.vercel.app/" target="_blank" rel="noopener noreferrer">Visit Vouch ↗</a>
       </nav>
     </div>`;
-  document.body.appendChild(root);
+  document.body.prepend(root);
 
   const panel = root.querySelector('.mm-panel');
   const hamburger = root.querySelector('.mm-hamburger');
@@ -53,13 +53,15 @@
   const servicesToggle = root.querySelector('.mm-services-toggle');
   const servicesMenu = root.querySelector('.mm-services-menu');
 
-  const setOpen = open => {
+  const setOpen = (open, restoreFocus = true) => {
     panel.classList.toggle('is-open', open);
+    // inert removes closed-menu links from the tab order and blocks pointer events.
+    panel.inert = !open;
     panel.setAttribute('aria-hidden', String(!open));
     hamburger.setAttribute('aria-expanded', String(open));
     document.body.classList.toggle('mm-open', open);
     if (open) closeButton.focus({ preventScroll: true });
-    else hamburger.focus({ preventScroll: true });
+    else if (restoreFocus) hamburger.focus({ preventScroll: true });
   };
 
   hamburger.addEventListener('click', event => {
@@ -79,6 +81,11 @@
     servicesMenu.hidden = !open;
     servicesToggle.setAttribute('aria-expanded', String(open));
     servicesToggle.textContent = open ? '−' : '+';
+  });
+  // Navigation links must close the drawer and unlock scrolling before the
+  // browser performs its normal navigation or same-page hash scroll.
+  panel.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => setOpen(false, false));
   });
   panel.addEventListener('click', event => {
     if (event.target.closest('a, button')) return;

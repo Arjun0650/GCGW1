@@ -1,0 +1,66 @@
+/* Mobile-only statistics layout: one full-width lead card + three equal cards.
+   Scoped below 768px; desktop statistics remain unchanged. */
+
+@media (max-width: 767px) {
+  .proof-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+  }
+  .proof-grid li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-width: 0;
+    min-height: 78px;
+    padding: 10px 6px;
+    margin: 0;
+    border: 1px solid #F6F6F4;
+    border-radius: 2px;
+    background: #FFFFFF;
+  }
+  .proof-grid strong {
+    display: block;
+    width: 100%;
+    margin: 0;
+    color: #234766;
+    font-size: clamp(1.45rem, 7vw, 2rem);
+    line-height: 1.05;
+    letter-spacing: -.02em;
+  }
+  .proof-grid span {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin: 4px 0 0;
+    color: #555555;
+    font-size: .68rem;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+
+  /* Override site.css's higher-specificity first-row / 2x2 rules on mobile. */
+  .proof-grid li:first-child { padding-left: 6px; }
+  .proof-grid li:nth-child(n+3) { border-top: 1px solid #F6F6F4; }
+  .proof-grid li:first-child,
+  .proof-grid li:nth-child(3) { border-left: 1px solid #F6F6F4; }
+
+  /* 19+ Years of experience spans the full width at the top. */
+  .proof-grid li:nth-child(3) {
+    order: 1;
+    grid-column: 1 / -1;
+    min-height: 96px;
+    padding: 14px 12px;
+  }
+  .proof-grid li:nth-child(3) strong { font-size: clamp(2.4rem, 11vw, 3rem); }
+  .proof-grid li:nth-child(3) span { font-size: .8rem; margin-top: 6px; }
+
+  .proof-grid li:nth-child(1) { order: 2; }
+  .proof-grid li:nth-child(2) { order: 3; }
+  .proof-grid li:nth-child(4) { order: 4; }
+}

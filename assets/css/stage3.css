@@ -54,8 +54,8 @@
     display: grid;
     gap: 2px;
     padding: 12px 14px;
-    background: rgb(38 40 43 / .88);
-    color: #fff;
+    background: rgba(17, 17, 17, .88);
+    color: #FFFFFF;
     text-align: left;
     pointer-events: none;
   }
@@ -109,7 +109,7 @@
     width: 7px;
     height: 7px;
     border-radius: 99px;
-    background: #a8a49a;
+    background: #555555;
     transition: width .2s ease, background .2s ease;
   }
   .carousel-dot:hover span { background: var(--accent-ink); }
@@ -131,7 +131,7 @@
     padding: 8px 10px calc(8px + env(safe-area-inset-bottom)) !important;
     background: var(--white);
     border-top: 1px solid var(--line);
-    box-shadow: 0 -10px 26px rgb(7 20 30 / .14);
+    box-shadow: 0 -10px 26px rgba(17, 17, 17, .14);
   }
   .mobile-cta > * {
     display: flex;
@@ -156,7 +156,7 @@
   }
   .mobile-cta .cta-discuss {
     background: var(--accent);
-    color: #fff;
+    color: #FFFFFF;
   }
 
   body.has-mobile-cta { padding-bottom: calc(78px + env(safe-area-inset-bottom)); }
@@ -248,7 +248,7 @@ body.keyboard-open .mobile-cta { display: none !important; }
   white-space: pre-line;
 }
 .enquiry-form .form-status.error { color: var(--error-dark); }
-.enquiry-form .form-status.success { color: #9ed6a6; }
+.enquiry-form .form-status.success { color: #234766; }
 .enquiry-form .inquiry-actions { margin-top: 2px; }
 .enquiry-form .inquiry-actions .btn { min-height: 48px; }
 .enquiry-form .btn:disabled { opacity: .65; cursor: progress; }
@@ -268,7 +268,7 @@ body.keyboard-open .mobile-cta { display: none !important; }
 .enquiry-form input[type="date"] { color-scheme: dark; }
 .enquiry-form .whatsapp-fallback[hidden] { display: none; }
 #inquiry-dialog .enquiry-form input[type="date"] { color-scheme: light; }
-#inquiry-dialog .enquiry-form .whatsapp-fallback { border: 1px solid var(--line); background: #fff; color: var(--ink); }
+#inquiry-dialog .enquiry-form .whatsapp-fallback { border: 1px solid var(--line); background: #FFFFFF; color: var(--ink); }
 #inquiry-dialog .enquiry-form .whatsapp-fallback:hover { background: var(--charcoal); border-color: var(--charcoal); color: var(--white); }
 
 /* Phones: one field per row, and label text flows as a sentence so a long
@@ -308,12 +308,12 @@ body.keyboard-open .mobile-cta { display: none !important; }
 #inquiry-dialog .enquiry select,
 #inquiry-dialog .enquiry textarea {
   border: 1px solid var(--line);
-  background: #fff;
+  background: #FFFFFF;
   color: var(--ink);
   font-size: 1rem;
 }
 #inquiry-dialog .enquiry input::placeholder,
-#inquiry-dialog .enquiry textarea::placeholder { color: #6f7477; }
+#inquiry-dialog .enquiry textarea::placeholder { color: #555555; }
 #inquiry-dialog .enquiry input:focus,
 #inquiry-dialog .enquiry select:focus,
 #inquiry-dialog .enquiry textarea:focus {
@@ -323,8 +323,8 @@ body.keyboard-open .mobile-cta { display: none !important; }
 #inquiry-dialog .enquiry .field-error { color: var(--error); }
 #inquiry-dialog .enquiry .form-status { color: var(--muted); }
 #inquiry-dialog .enquiry .form-status.error { color: var(--error); }
-#inquiry-dialog .enquiry .form-status.success { color: #1c6b2f; }
-#inquiry-dialog .enquiry .btn-primary { color: #fff; }
+#inquiry-dialog .enquiry .form-status.success { color: #234766; }
+#inquiry-dialog .enquiry .btn-primary { color: #FFFFFF; }
 #inquiry-dialog .helper { margin-bottom: 4px; }
 
 @media (max-width: 760px) {
@@ -411,7 +411,7 @@ body.keyboard-open .mobile-cta { display: none !important; }
   margin: 10px 0 0;
   padding-top: 10px;
   border-top: 1px solid var(--line);
-  color: #3f4447;
+  color: #555555;
   font-size: .92rem;
   line-height: 1.55;
   white-space: pre-wrap;
@@ -426,7 +426,7 @@ body.keyboard-open .mobile-cta { display: none !important; }
   padding: 8px 12px;
   border: 1px solid var(--line);
   border-radius: 3px;
-  background: #fff;
+  background: #FFFFFF;
   color: var(--charcoal);
   font-family: var(--font-body);
   font-size: .74rem;
@@ -451,7 +451,7 @@ body.keyboard-open .mobile-cta { display: none !important; }
   padding: 8px 12px;
   border: 1px solid var(--line);
   border-radius: 3px;
-  background: #fff;
+  background: #FFFFFF;
   color: var(--charcoal);
   font-size: .74rem;
   font-weight: 700;

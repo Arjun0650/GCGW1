@@ -1,0 +1,62 @@
+/* Single floating/docking inspection button — homepage only.
+   The original .nav-cta element is moved to body by cta-dock.js so no
+   ancestor with overflow hidden or transform can clip or displace it. */
+
+.site-head, .mm-header { position: sticky; top: 0; }
+
+/* "Integrity & Perfection." is not shown on the mobile hero. */
+.hero .hero-quote { display: none; }
+
+/* Keep every menu option visible and clickable above the floating CTA. */
+.mm-panel { z-index: 1100; }
+body.mm-open .cta-float,
+body:has(.main-nav.open) .cta-float { opacity: 0; pointer-events: none; }
+body:has(.main-nav.open) .site-head { z-index: 200; }
+.mm-panel.is-open .mm-nav a { color: #111111; visibility: visible; }
+
+/* Whole "What we do" row behaves like a button without changing its design. */
+.service-index li { position: relative; }
+.service-index li h3 a::after { content: ""; position: absolute; inset: 0; }
+
+.nav-cta-slot { display: inline-block; flex: 0 0 auto; }
+.mm-cta-slot {
+  display: none;
+  flex: 1 1 auto;
+  height: 36px;
+  max-width: 150px;
+  margin: 0 8px;
+}
+
+.cta-float {
+  position: fixed;
+  z-index: 1000;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  border: 0;
+  background: #234766;
+  color: #FFFFFF !important;
+  font-family: var(--font-body, Inter, system-ui, sans-serif);
+  font-weight: 800;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  will-change: top, left, width, height, border-radius;
+}
+.cta-float:hover { background: #1A354D; color: #FFFFFF !important; }
+.cta-float.is-floating { animation: cta-bob 3s ease-in-out infinite; }
+@keyframes cta-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@media (max-width: 767px) {
+  .mm-cta-slot { display: block; }
+  body.cta-docking .mm-brand small { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta-float.is-floating { animation: none; }
+}

@@ -35,7 +35,7 @@
   margin: 32px auto 0;
   padding: 14px 22px;
   background: var(--charcoal);
-  color: #fff;
+  color: #FFFFFF;
   font-size: .78rem;
   font-weight: 700;
   letter-spacing: .09em;
@@ -95,8 +95,8 @@
 }
 
 /* Lightbox used by project detail pages. */
-.gcgw-lightbox { border: 0; padding: 22px; background: #fff; max-width: min(1100px, 92vw); }
-.gcgw-lightbox::backdrop { background: rgb(20 22 23 / .82); }
+.gcgw-lightbox { border: 0; padding: 22px; background: #FFFFFF; max-width: min(1100px, 92vw); }
+.gcgw-lightbox::backdrop { background: rgba(17, 17, 17, .82); }
 .gcgw-lightbox img { display: block; width: 100%; max-height: 72vh; object-fit: contain; }
 .gcgw-lightbox-bar { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-top: 14px; }
 .gcgw-lightbox-bar button {
@@ -108,7 +108,7 @@
   font-weight: 700;
   cursor: pointer;
 }
-.gcgw-lightbox-bar button:hover { background: var(--charcoal); color: #fff; }
+.gcgw-lightbox-bar button:hover { background: var(--charcoal); color: #FFFFFF; }
 
 @media (min-width: 961px) {
   /* Desktop navigation: route links with an independent Services dropdown. */
@@ -158,7 +158,7 @@
     background: var(--white);
     border: 1px solid var(--line);
     border-top: 3px solid var(--accent);
-    box-shadow: 0 14px 28px rgb(20 22 23 / .12);
+    box-shadow: 0 14px 28px rgba(17, 17, 17, .12);
   }
   .desktop-service-menu[hidden] { display: none; }
   .desktop-service-menu a {
@@ -251,7 +251,7 @@
     cursor: pointer;
   }
   .filter-bar button.active,
-  .filter-bar button:hover { background: var(--charcoal); color: #fff; }
+  .filter-bar button:hover { background: var(--charcoal); color: #FFFFFF; }
   .prose { max-width: 76ch; color: var(--slate); line-height: 1.7; }
   .prose h2 { color: var(--ink); font-size: clamp(1.6rem, 2vw, 2.2rem); margin: 38px 0 12px; }
   .prose h3 { color: var(--ink); margin-top: 26px; }
@@ -310,7 +310,7 @@
     background: var(--charcoal);
     color: var(--paper);
   }
-  .cta-band h2 { color: #fff; font-size: clamp(1.9rem, 2.6vw, 2.8rem); margin: 0 0 8px; }
+  .cta-band h2 { color: #FFFFFF; font-size: clamp(1.9rem, 2.6vw, 2.8rem); margin: 0 0 8px; }
   .cta-band p { color: var(--stone); margin: 0; }
   .cta-band .btn { flex: 0 0 auto; }
   .note-box {

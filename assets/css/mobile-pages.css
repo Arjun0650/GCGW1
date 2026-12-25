@@ -1,0 +1,62 @@
+/* Shared mobile layout for the menu pages (below 768px only).
+   Desktop layout, colours and fonts are untouched. */
+
+@media (max-width: 767px) {
+  /* 1. Title banner: theme-design2.css set the heading to #234766 on the
+     #234766 banner, so it was invisible. Restore legible text and compact
+     padding with no fixed height. */
+  .page-hero {
+    height: auto;
+    min-height: 0;
+    padding: 32px 20px;
+  }
+  .page-hero h1 {
+    max-width: none;
+    margin: 0 0 10px;
+    color: #FFFFFF;
+  }
+  .page-hero p:not(.section-kicker) {
+    margin: 0;
+    color: #F6F6F4;
+  }
+  .page-hero .section-kicker {
+    margin-bottom: 8px;
+    color: #F6F6F4;
+  }
+
+  /* 2. Bottom CTA: .cta-band had 44px padding and white text on a white body,
+     so only the narrow blue button was visible after a large blank gap. */
+  .cta-band {
+    display: block;
+    min-height: 0;
+    padding: 32px 0;
+  }
+  .cta-band > div { display: none; }
+  .cta-band .btn,
+  .cta-band .button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(100% - 40px);
+    margin: 0 20px;
+  }
+
+  /* 3. Footer: Home has .foot-bottom and keeps its full footer; all other
+     menu pages show only a single small "© GCGW" line on mobile. */
+  .site-foot:not(:has(.foot-bottom)) {
+    padding: 16px 20px calc(16px + env(safe-area-inset-bottom));
+  }
+  .site-foot:not(:has(.foot-bottom)) .wrap {
+    max-width: none;
+    padding: 0;
+    margin: 0;
+  }
+  .site-foot:not(:has(.foot-bottom)) .foot-grid { display: none; }
+  .site-foot:not(:has(.foot-bottom)) .wrap::after {
+    content: "© GCGW";
+    display: block;
+    color: #F6F6F4;
+    font-size: .72rem;
+    text-align: center;
+  }
+}

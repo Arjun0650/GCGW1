@@ -1,0 +1,142 @@
+/* Final colour layer — changes colours only; layout, content and animation
+   properties are untouched. Palette:
+   white #FFFFFF | light #F6F6F4 | black #111111 | gray #555555
+   steel blue #234766 (hover #1A354D) | thin-detail orange #E87722 */
+
+:root {
+  --brand-white: #FFFFFF;
+  --brand-navy: #234766;
+  --brand-blue: #234766;
+  --brand-ink: #111111;
+  --brand-muted: #555555;
+  --brand-surface: #F6F6F4;
+  --brand-border: rgba(17, 17, 17, .12);
+  --brand-hover: #1A354D;
+  --charcoal: #111111;
+  --charcoal-2: #111111;
+  --charcoal-3: #111111;
+  --dark: #111111;
+  --paper: #FFFFFF;
+  --sand: #FFFFFF;
+  --white: #FFFFFF;
+  --ink: #111111;
+  --slate: #555555;
+  --muted: #555555;
+  --concrete: #555555;
+  --stone: #F6F6F4;
+  --line: rgba(17, 17, 17, .12);
+  --line-dark: rgba(17, 17, 17, .12);
+  --accent: #234766;
+  --accent-ink: #1A354D;
+  --orange: #234766;
+}
+
+/* Surfaces */
+html, body { background: #FFFFFF; color: #555555; }
+.site-head, .masthead, .mm-header, .hero-panel, .page-section, .proof,
+.info-card, .card-grid .info-card, .about-cards .info-card,
+.about-leaders .info-card, .about-steps li { background: #FFFFFF; }
+.page-section--surface, .proof, .site-foot + *, .contact-band .card,
+.page-contact .page-section:first-of-type,
+.proof-grid li, .stats, .stage, .info-card--surface { background: #F6F6F4; }
+.proof-grid li { background: #FFFFFF; }
+.page-about .page-section--surface,
+.page-about .page-section { background: #FFFFFF; }
+.page-about .page-section--surface { background: #F6F6F4; }
+
+/* Headings, logo text, menu and footer */
+h1, h2, h3, h4, h5, h6,
+.page-about h2, .page-section h2, .section h2, .prose h2,
+.brand-copy strong, .mm-brand strong, .drawer-brand strong,
+.mm-brand small, .brand-copy small, .mm-hamburger span { color: #111111; }
+.mm-panel { background: #FFFFFF; color: #111111; }
+.site-foot, .page-hero, .cta-band, .quotes, .contact-band {
+  background: #111111; color: #FFFFFF;
+}
+.mm-nav a, .mm-nav a:hover, .mm-services-link, .mm-services-toggle,
+.mm-services-menu a, .mm-services-menu a:hover { color: #111111; }
+.mm-nav a:hover, .mm-services-link:hover,
+.mm-services-menu a:hover { color: #234766; }
+.site-foot a, .site-foot a:hover,
+.site-foot .foot-address, .site-foot .foot-address a,
+.site-foot .foot-links a, .site-foot .foot-contact a,
+.site-foot .foot-bottom span, .site-foot .owner-access { color: #FFFFFF; }
+.site-foot .foot-motto, .site-foot .foot-address,
+.site-foot .foot-bottom span { color: #F6F6F4; }
+
+/* Paragraph text */
+p, li, .lead, .about-intro p, .prose p, .page-section p,
+.page-about .page-section p, .exec-intro, .exec-copy p,
+.info-card-body p, .about-cards p, .about-leaders p,
+.about-timeline p, .stage p, .form-status,
+.helper, .note-box, .meta, .footer-copy { color: #555555; }
+.kicker, .section-kicker, .contact-label, .optional, .meta, .eyebrow { color: #555555; }
+.page-hero .section-kicker, .page-hero .kicker,
+.cta-band .section-kicker, .quotes .section-kicker,
+.contact-band .section-kicker, .kicker--light { color: #F6F6F4; }
+.page-about .cta-band { background: #111111; color: #FFFFFF; }
+html .page-hero h1, html .page-hero p:not(.section-kicker),
+html .cta-band h2, html .cta-band p,
+html .quotes h2, html .quotes p, html .quotes figcaption,
+html .contact-band h2, html .contact-band p,
+html .site-foot p, html .site-foot strong,
+html .mm-panel h2, html .mm-panel p, html .mm-panel strong { color: #FFFFFF; }
+html .page-hero p:not(.section-kicker),
+html .cta-band p, html .quotes p, html .contact-band p,
+html .site-foot address, html .site-foot .foot-address,
+html .site-foot .foot-bottom span, html .mm-panel small { color: #F6F6F4; }
+
+/* Links */
+a { color: #234766; }
+a:hover, a:focus-visible { color: #1A354D; }
+.site-head .nav-vouch, .site-head .nav-vouch:hover,
+.main-nav .nav-vouch, .main-nav .nav-vouch:hover {
+  background: #111111; border-color: #111111 !important; color: #FFFFFF !important;
+}
+.site-head .nav-vouch:hover, .main-nav .nav-vouch:hover {
+  background: #1A354D; border-color: #1A354D;
+}
+.page-hero a, .cta-band a, .quotes a, .contact-band a,
+.site-foot a, .site-foot a:hover { color: #FFFFFF; }
+.page-hero a:hover, .cta-band a:hover, .quotes a:hover,
+.contact-band a:hover, .site-foot a:hover { color: #F6F6F4; }
+
+/* Main buttons */
+.btn-primary, .button.primary, .contact-primary, .explore-projects,
+.meet-team, .nav-cta, .main-nav .nav-cta, .mm-cta, .hero-inspection-btn,
+.cta-band .btn, .vouch-popup-cta, .mobile-cta .cta-discuss,
+.enquiry-actions .btn, .inquiry-actions .btn, .enquiry-form .button,
+.inquiry-dialog .inquiry-actions .btn {
+  background: #234766; border-color: #234766; color: #FFFFFF !important;
+}
+.btn-primary:hover, .button.primary:hover, .contact-primary:hover,
+.explore-projects:hover, .meet-team:hover, .nav-cta:hover,
+.main-nav .nav-cta:hover, .mm-cta:hover, .hero-inspection-btn:hover,
+.cta-band .btn:hover, .vouch-popup-cta:hover,
+.mobile-cta .cta-discuss:hover, .enquiry-actions .btn:hover,
+.inquiry-actions .btn:hover, .enquiry-form .button:hover {
+  background: #1A354D; border-color: #1A354D; color: #FFFFFF !important;
+}
+.btn-light, .btn-outline, .button.text, .contact-secondary,
+.mobile-cta .cta-call { background: #FFFFFF; border-color: #111111; color: #111111; }
+.btn-light:hover, .btn-outline:hover, .contact-secondary:hover {
+  background: #111111; color: #FFFFFF;
+}
+
+/* Orange #E87722 only as thin details */
+.site-head, .mm-header {
+  border-bottom-color: #234766;
+  box-shadow: 0 2px 0 #234766;
+}
+.hero-statement::before, .hero-quote::before { background: #234766; }
+.desktop-nav a.active, .desktop-nav a[aria-current="page"],
+.main-nav a.active, .main-nav a[aria-current="page"],
+.mm-nav a.active, .mm-nav a[aria-current="page"] { border-bottom-color: #E87722; }
+
+/* Neutral borders elsewhere */
+.project-locations .project-card { border-top-color: rgba(17, 17, 17, .12); }
+.info-card, .faq-item, .filter-bar button, .dashboard-tabs button,
+.admin-tabs button, .mm-nav a, .mm-services-menu a { border-color: rgba(17, 17, 17, .12); }
+
+/* Contact section labels must meet WCAG AA on the dark contact band. */
+html .contact-band .contact-label { color: #A6A6A6; }
