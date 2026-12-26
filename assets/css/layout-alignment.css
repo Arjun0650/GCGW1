@@ -50,7 +50,7 @@
   padding: 20px 0;
   margin: 0;
   border: 0;
-  border-bottom: 1px solid #F6F6F4;
+  border-bottom: 1px solid #F5F5F3;
   background: transparent;
 }
 .page-team .portrait-card > .portrait,
@@ -106,7 +106,7 @@
 .prose p { margin-top: 0; }
 
 /* Consistent cards and buttons. */
-.info-card { border: 1px solid #F6F6F4; border-radius: 3px; }
+.info-card { border: 1px solid #F5F5F3; border-radius: 3px; }
 .info-card-body { padding: 18px 20px 20px; }
 .btn,
 .button { min-height: 44px; border-radius: 2px; }

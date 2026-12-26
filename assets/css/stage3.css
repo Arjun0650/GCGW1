@@ -109,7 +109,7 @@
     width: 7px;
     height: 7px;
     border-radius: 99px;
-    background: #555555;
+    background: #555B61;
     transition: width .2s ease, background .2s ease;
   }
   .carousel-dot:hover span { background: var(--accent-ink); }
@@ -313,7 +313,7 @@ body.keyboard-open .mobile-cta { display: none !important; }
   font-size: 1rem;
 }
 #inquiry-dialog .enquiry input::placeholder,
-#inquiry-dialog .enquiry textarea::placeholder { color: #555555; }
+#inquiry-dialog .enquiry textarea::placeholder { color: #555B61; }
 #inquiry-dialog .enquiry input:focus,
 #inquiry-dialog .enquiry select:focus,
 #inquiry-dialog .enquiry textarea:focus {
@@ -411,7 +411,7 @@ body.keyboard-open .mobile-cta { display: none !important; }
   margin: 10px 0 0;
   padding-top: 10px;
   border-top: 1px solid var(--line);
-  color: #555555;
+  color: #555B61;
   font-size: .92rem;
   line-height: 1.55;
   white-space: pre-wrap;

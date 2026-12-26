@@ -34,7 +34,7 @@
     gap: 16px;
     padding: env(safe-area-inset-top) 18px 0;
     background: #FFFFFF;
-    border-bottom: 1px solid #F6F6F4;
+    border-bottom: 1px solid #F5F5F3;
   }
   .mm-brand {
     display: inline-flex;
@@ -46,7 +46,7 @@
   .mm-brand img { width: 40px; height: 40px; object-fit: contain; }
   .mm-brand span { display: grid; gap: 1px; }
   .mm-brand strong { font-family: "Barlow Condensed", "Arial Narrow", Arial, sans-serif; font-size: 1.4rem; line-height: 1; letter-spacing: .08em; }
-  .mm-brand small { font-size: .58rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #555555; }
+  .mm-brand small { font-size: .58rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #555B61; }
   .mm-hamburger {
     display: inline-grid;
     place-items: center;
@@ -103,7 +103,7 @@
     min-height: 48px;
     margin-bottom: 18px;
     padding-bottom: 14px;
-    border-bottom: 1px solid #F6F6F4;
+    border-bottom: 1px solid #F5F5F3;
   }
   .mm-panel-top .mm-brand img { width: 34px; height: 34px; }
   .mm-panel-top .mm-brand strong { font-size: 1.2rem; }
@@ -113,7 +113,7 @@
     width: 44px;
     height: 44px;
     padding: 0;
-    border: 1px solid #F6F6F4;
+    border: 1px solid #F5F5F3;
     border-radius: 2px;
     background: #FFFFFF;
     color: #234766;
@@ -133,7 +133,7 @@
     min-height: 56px;
     padding: 14px 2px;
     border: 0;
-    border-bottom: 1px solid #F6F6F4;
+    border-bottom: 1px solid #F5F5F3;
     color: #111111;
     font-family: "Inter", system-ui, sans-serif;
     font-size: 1.1rem;
@@ -145,7 +145,7 @@
   .mm-services {
     display: grid;
     grid-template-columns: 1fr 48px;
-    border-bottom: 1px solid #F6F6F4;
+    border-bottom: 1px solid #F5F5F3;
   }
   .mm-services-link { border-bottom: 0; }
   .mm-services-toggle {
@@ -153,7 +153,7 @@
     place-items: center;
     width: 48px;
     border: 0;
-    border-left: 1px solid #F6F6F4;
+    border-left: 1px solid #F5F5F3;
     background: transparent;
     color: #234766;
     font-size: 1.5rem;
@@ -165,9 +165,9 @@
   .mm-services-menu a {
     display: block;
     padding: 11px 2px;
-    border-left: 2px solid #F6F6F4;
+    border-left: 2px solid #F5F5F3;
     padding-left: 12px;
-    color: #555555;
+    color: #555B61;
     font-size: .95rem;
     text-decoration: none;
   }

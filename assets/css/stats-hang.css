@@ -3,7 +3,7 @@
 .proof {
   min-height: 240px;
   padding: 0 var(--gutter) 36px;
-  background: #F6F6F4;
+  background: #F5F5F3;
 }
 
 .proof .proof-grid {
@@ -80,7 +80,7 @@
 }
 .proof .proof-grid span {
   margin-top: 6px;
-  color: #555555;
+  color: #555B61;
   font-size: .78rem;
   line-height: 1.3;
 }

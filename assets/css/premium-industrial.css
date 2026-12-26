@@ -1,0 +1,347 @@
+/* GCGW premium industrial design system — colours, heading treatments and
+   lightweight scroll reveals. Layout, fonts and existing functionality stay
+   intact; all rules are progressive enhancements. */
+
+:root {
+  --navy: #234766;
+  --navy-dark: #1A354D;
+  --copper: #E87722;
+  --copper-dark: #B85A12;
+  --black: #111111;
+  --off-white: #F5F5F3;
+  --secondary-text: #555B61;
+
+  --brand-navy: var(--navy);
+  --brand-blue: var(--navy);
+  --brand-ink: var(--black);
+  --brand-muted: var(--secondary-text);
+  --brand-surface: var(--off-white);
+  --brand-hover: var(--navy-dark);
+  --brand-border: rgba(17, 17, 17, .12);
+  --brand-white: #FFFFFF;
+  --charcoal: var(--black);
+  --charcoal-2: var(--black);
+  --charcoal-3: var(--black);
+  --dark: var(--black);
+  --paper: #FFFFFF;
+  --sand: #FFFFFF;
+  --stone: var(--off-white);
+  --slate: var(--secondary-text);
+  --muted: var(--secondary-text);
+  --concrete: var(--secondary-text);
+  --line: var(--brand-border);
+  --line-dark: var(--brand-border);
+  --accent: var(--navy);
+  --accent-ink: var(--navy-dark);
+  --orange: var(--navy);
+}
+
+/* Consistent surface and text language across public pages */
+html, body { background: #FFFFFF; color: var(--secondary-text); }
+.page-section--surface,
+.proof,
+.section--surface,
+.about-page .page-section--surface,
+.info-card--surface,
+.stats,
+.stage { background: var(--off-white); }
+p, li, .lead, .prose p, .prose li, .about-intro p,
+.page-about .page-section p, .info-card-body p,
+.about-timeline p, .about-cards p, .about-leaders p,
+.stage p, .helper, .note-box, .meta, .eyebrow,
+.section-kicker, .kicker { color: var(--secondary-text); }
+h1, h2, h3, h4, h5, h6,
+.page-about h2, .page-section h2, .section h2,
+.brand-copy strong, .mm-brand strong { color: var(--black); }
+a { color: var(--navy); }
+a:hover, a:focus-visible { color: var(--navy-dark); }
+.btn-primary, .button.primary, .contact-primary,
+.explore-projects, .meet-team, .nav-cta, .mm-cta,
+.cta-band .btn, .vouch-popup-cta,
+.mobile-cta .cta-discuss, .enquiry-actions .btn,
+.inquiry-actions .btn {
+  background: var(--navy); border-color: var(--navy); color: #FFFFFF !important;
+}
+.btn-primary:hover, .button.primary:hover, .contact-primary:hover,
+.explore-projects:hover, .meet-team:hover, .nav-cta:hover, .mm-cta:hover,
+.cta-band .btn:hover, .vouch-popup-cta:hover,
+.mobile-cta .cta-discuss:hover, .enquiry-actions .btn:hover,
+.inquiry-actions .btn:hover { background: var(--navy-dark); border-color: var(--navy-dark); }
+.page-hero, .cta-band, .quotes, .contact-band, .site-foot {
+  background: var(--black); color: #FFFFFF;
+}
+.page-hero h1, .page-hero p:not(.section-kicker),
+.cta-band h2, .cta-band p, .quotes h2, .quotes p,
+.contact-band h2, .contact-band p,
+.site-foot a, .site-foot a:hover { color: #FFFFFF; }
+.page-hero p:not(.section-kicker), .cta-band p, .quotes p,
+.contact-band p, .site-foot .foot-bottom span { color: var(--off-white); }
+
+/* Main headings: black + navy emphasis, copper engineering underline */
+.premium-heading {
+  position: relative;
+  color: var(--black);
+}
+.premium-heading .accent-word { color: var(--navy); }
+.premium-heading::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 3px;
+  margin-top: 14px;
+  background: var(--copper);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform .65s cubic-bezier(.22, 1, .36, 1) .25s;
+}
+.premium-heading.is-visible::after { transform: scaleX(1); }
+.premium-heading.is-on-dark { color: #FFFFFF; }
+.premium-heading.is-on-dark .accent-word { color: var(--copper); }
+.kicker, .section-kicker {
+  position: relative;
+  color: var(--secondary-text);
+}
+.page-hero .kicker, .page-hero .section-kicker,
+.cta-band .section-kicker, .contact-band .kicker--light { color: var(--off-white); }
+
+/* Staggered word reveals — hidden only when JS enables reveal-ready */
+html.reveal-ready:not(.reduce-motion) .reveal-word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity .55s ease, transform .6s cubic-bezier(.22, 1, .36, 1);
+  transition-delay: calc(var(--i, 0) * 55ms);
+}
+html.reveal-ready:not(.reduce-motion) .is-visible .reveal-word {
+  opacity: 1;
+  transform: none;
+}
+
+/* Hero cinematic text-mask reveal (synchronised with page entrance) */
+html.reveal-ready:not(.reduce-motion) .hero-statement > span {
+  display: block;
+  overflow: hidden;
+}
+html.reveal-ready:not(.reduce-motion) .hero-statement > span > .reveal-word {
+  display: inline-block;
+  clip-path: inset(0 0 100% 0);
+  transform: translateY(24px);
+  opacity: 1;
+  transition: clip-path .7s cubic-bezier(.22, 1, .36, 1), transform .7s cubic-bezier(.22, 1, .36, 1);
+  transition-delay: calc(140ms + var(--i, 0) * 140ms);
+}
+html.reveal-ready:not(.reduce-motion) .hero-statement.is-visible > span > .reveal-word {
+  clip-path: inset(0 0 0 0);
+  transform: none;
+}
+.hero-statement .accent-word { color: var(--copper); }
+.hero-statement::before { background: var(--navy); }
+
+/* Leadership heading block — matches other numbered homepage sections */
+.exec-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px 48px;
+  margin-top: 56px;
+  margin-bottom: 40px;
+  padding-top: 40px;
+  border-top: 1px solid var(--brand-border);
+}
+.exec-head .kicker {
+  margin-bottom: 10px;
+  color: var(--secondary-text);
+}
+.exec-head h2 {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 4.2vw, 2.75rem);
+  line-height: 1.08;
+  letter-spacing: .01em;
+  text-transform: uppercase;
+}
+.exec-head > p {
+  margin: 0;
+  max-width: 52ch;
+  color: var(--secondary-text);
+  font-size: .94rem;
+}
+@media (max-width: 767px) {
+  .exec-head {
+    margin-top: 40px;
+    margin-bottom: 28px;
+    padding-top: 28px;
+    gap: 14px;
+  }
+  .exec-head h2 { font-size: clamp(1.75rem, 7.4vw, 2.2rem); }
+}
+
+/* Service rows: navy headings, animated copper underline, arrow + highlight */
+.service-index {
+  border-top: 2px solid var(--navy);
+}
+.service-index li {
+  position: relative;
+  background: transparent;
+  transition: background-color .4s ease;
+}
+.service-index li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  background: var(--copper);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform .4s ease;
+}
+.service-index li:hover,
+.service-index li:focus-within { background: var(--off-white); }
+.service-index li:hover::before,
+.service-index li:focus-within::before { transform: scaleY(1); }
+.service-num { color: var(--copper-dark); font-weight: 700; }
+.service-index h3 a {
+  position: relative;
+  color: var(--navy);
+  border-bottom: 0;
+}
+.service-index h3 a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  background: var(--copper);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .4s ease;
+}
+.service-index li:hover h3 a,
+.service-index li:focus-within h3 a,
+.service-index h3 a:hover,
+.service-index h3 a:focus-visible { color: var(--navy-dark); }
+.service-index li:hover h3 a::after,
+.service-index li:focus-within h3 a::after,
+.service-index h3 a:hover::after,
+.service-index h3 a:focus-visible::after { transform: scaleX(1); }
+.service-arrow {
+  color: var(--copper-dark);
+  transition: transform .4s ease, color .4s ease;
+}
+.service-index li:hover .service-arrow,
+.service-index li:focus-within .service-arrow { transform: translateX(4px); color: var(--copper-dark); }
+
+/* Engineering timeline for How We Work */
+.process-list {
+  position: relative;
+  border-top: 0;
+  padding-top: 34px;
+}
+.process-list::before {
+  content: "";
+  position: absolute;
+  left: 9px;
+  right: 9px;
+  top: 42px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--copper), rgba(35, 71, 102, .28));
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform .75s cubic-bezier(.22, 1, .36, 1) .15s;
+}
+.process-list.is-visible::before { transform: scaleX(1); }
+.process-step {
+  position: relative;
+  border-right: 0;
+  padding: 46px 20px 0 0;
+}
+.process-step::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -8px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--navy);
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 0 0 2px var(--copper);
+}
+.step-num {
+  margin-bottom: 16px;
+  color: var(--copper-dark);
+  font-weight: 700;
+}
+.process-step h3 { color: var(--navy); }
+
+/* Statistics language */
+.proof-grid strong, .stats strong { color: var(--navy); }
+.proof-grid span, .stats span { color: var(--secondary-text); }
+.proof .proof-grid li strong { color: var(--navy); }
+
+/* Scroll-stagger for rows and steps */
+html.reveal-ready:not(.reduce-motion) .service-index li,
+html.reveal-ready:not(.reduce-motion) .process-step,
+html.reveal-ready:not(.reduce-motion) .about-timeline li {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity .55s ease, transform .6s cubic-bezier(.22, 1, .36, 1);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+html.reveal-ready:not(.reduce-motion) .service-index.is-visible li,
+html.reveal-ready:not(.reduce-motion) .process-list.is-visible .process-step,
+html.reveal-ready:not(.reduce-motion) .about-timeline.is-visible li {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 767px) {
+  .service-index li .service-arrow {
+    display: block;
+    position: absolute;
+    right: 0;
+    top: 20px;
+  }
+  .process-list {
+    display: block;
+    padding: 0 0 0 30px;
+  }
+  .process-list::before {
+    left: 9px;
+    right: auto;
+    top: 6px;
+    bottom: 6px;
+    width: 2px;
+    height: auto;
+    background: linear-gradient(180deg, var(--copper), rgba(35, 71, 102, .28));
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  .process-list.is-visible::before { transform: scaleY(1); }
+  .process-step {
+    padding: 0 0 26px 0;
+  }
+  .process-step::before {
+    left: -30px;
+    top: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.reveal-ready .reveal-word,
+  html.reveal-ready .hero-statement > span > .reveal-word,
+  html.reveal-ready .service-index li,
+  html.reveal-ready .process-step,
+  html.reveal-ready .about-timeline li,
+  .premium-heading::after,
+  .process-list::before {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+}

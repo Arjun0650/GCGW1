@@ -6,8 +6,8 @@
   --brand-navy: #234766;
   --brand-blue: #234766;
   --brand-ink: #111111;
-  --brand-muted: #555555;
-  --brand-surface: #F6F6F4;
+  --brand-muted: #555B61;
+  --brand-surface: #F5F5F3;
   --brand-border: rgba(17, 17, 17, .12);
   --brand-hover: #1A354D;
 
@@ -19,10 +19,10 @@
   --sand: #FFFFFF;
   --white: #FFFFFF;
   --ink: #111111;
-  --slate: #555555;
-  --muted: #555555;
-  --concrete: #555555;
-  --stone: #F6F6F4;
+  --slate: #555B61;
+  --muted: #555B61;
+  --concrete: #555B61;
+  --stone: #F5F5F3;
   --line: rgba(17, 17, 17, .12);
   --line-dark: rgba(17, 17, 17, .12);
   --accent: var(--brand-blue);

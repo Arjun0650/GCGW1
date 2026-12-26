@@ -2,7 +2,7 @@
    Scoped to .page-about; no other page is affected. */
 
 .page-about .page-hero h1 { color: #FFFFFF; }
-.page-about .page-hero p:not(.section-kicker) { color: #F6F6F4; }
+.page-about .page-hero p:not(.section-kicker) { color: #F5F5F3; }
 
 .page-about .page-section { background: var(--brand-white); }
 .page-about .page-section--surface { background: var(--brand-surface); }

@@ -1,6 +1,6 @@
 .project-locations { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .location-card { display: flex; flex-direction: column; min-height: 300px; border-top: 3px solid var(--accent); }
-.location-card > img, .location-cover, .location-image-placeholder { width: 100%; height: 190px; object-fit: cover; background: #F6F6F4; }
+.location-card > img, .location-cover, .location-image-placeholder { width: 100%; height: 190px; object-fit: cover; background: #F5F5F3; }
 .location-cover { display: block; padding: 0; border: 0; overflow: hidden; cursor: pointer; }
 .location-cover img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .25s ease; }
 .location-cover:hover img { transform: scale(1.03); }
@@ -254,7 +254,7 @@ dialog.gallery-lightbox[open] {
   background: #111111;
   border-top: 1px solid #111111;
 }
-.gallery-lightbox-caption { margin: 0; font-size: 1rem; color: #F6F6F4; }
+.gallery-lightbox-caption { margin: 0; font-size: 1rem; color: #F5F5F3; }
 .gallery-lightbox-count { margin: 0; font: 700 1rem/1 var(--font-body); color: var(--white); white-space: nowrap; }
 
 .gallery-spinner {

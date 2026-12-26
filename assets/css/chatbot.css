@@ -222,7 +222,7 @@ dialog.gcgw-chat[open].is-open {
   -webkit-overflow-scrolling: touch;
   touch-action: pan-y;
   padding: 18px 16px 8px;
-  background: #F6F6F4;
+  background: #F5F5F3;
   scrollbar-width: thin;
   scrollbar-color: #B9C2CA transparent;
 }
@@ -304,7 +304,7 @@ dialog.gcgw-chat[open].is-open {
 .gcgw-chat-typing small {
   margin-left: 6px;
   font-size: .74rem;
-  color: #555555;
+  color: #555B61;
 }
 
 .gcgw-chat-contact {
@@ -349,7 +349,7 @@ dialog.gcgw-chat[open].is-open {
   padding: 0 16px;
   font-size: .74rem;
   line-height: 1.35;
-  color: #555555;
+  color: #555B61;
 }
 .gcgw-chat-status:not(:empty) {
   padding-top: 8px;

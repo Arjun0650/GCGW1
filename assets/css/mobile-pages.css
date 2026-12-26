@@ -17,11 +17,11 @@
   }
   .page-hero p:not(.section-kicker) {
     margin: 0;
-    color: #F6F6F4;
+    color: #F5F5F3;
   }
   .page-hero .section-kicker {
     margin-bottom: 8px;
-    color: #F6F6F4;
+    color: #F5F5F3;
   }
 
   /* 2. Bottom CTA: .cta-band had 44px padding and white text on a white body,
@@ -55,7 +55,7 @@
   .site-foot:not(:has(.foot-bottom)) .wrap::after {
     content: "© GCGW";
     display: block;
-    color: #F6F6F4;
+    color: #F5F5F3;
     font-size: .72rem;
     text-align: center;
   }

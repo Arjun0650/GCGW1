@@ -276,7 +276,7 @@ a:hover { transition: color .18s ease, border-color .18s ease, background-color 
 .site-foot .foot-links,
 .site-foot .foot-contact { display: grid; gap: 8px; }
 .site-foot .foot-links a,
-.site-foot .foot-contact a { color: #F6F6F4; }
+.site-foot .foot-contact a { color: #F5F5F3; }
 .site-foot .foot-links a:hover,
 .site-foot .foot-contact a:hover { color: #234766; }
 .site-foot .foot-title,
@@ -284,11 +284,11 @@ a:hover { transition: color .18s ease, border-color .18s ease, background-color 
 .site-foot .brand-copy strong { color: #FFFFFF; }
 .site-foot address,
 .site-foot .foot-address,
-.site-foot .foot-address a { color: #F6F6F4; }
+.site-foot .foot-address a { color: #F5F5F3; }
 .site-foot .foot-address a:hover { color: #234766; }
-.site-foot .foot-bottom { border-top: 1px solid #555555; }
-.site-foot .foot-bottom span { color: #F6F6F4; }
-.site-foot .owner-access { color: #F6F6F4; }
+.site-foot .foot-bottom { border-top: 1px solid #555B61; }
+.site-foot .foot-bottom span { color: #F5F5F3; }
+.site-foot .owner-access { color: #F5F5F3; }
 .site-foot .owner-access:hover { color: #234766; }
 
 /* Subtle scroll reveal where the browser supports view timelines */
