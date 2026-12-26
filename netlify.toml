@@ -1,3 +1,10 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
 [build]
   publish = "."
   functions = "netlify/functions"
+
+[build.environment]
+  # The Supabase project URL is public: config.js sends it to every browser.
+  # Only this key is exempt; SUPABASE_SERVICE_ROLE_KEY must stay scanned.
+  SECRETS_SCAN_OMIT_KEYS = "SUPABASE_URL"
