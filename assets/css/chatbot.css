@@ -1,0 +1,476 @@
+/* GCGW AI assistant — launcher and chat panel.
+   Launcher sits below the header dock (z 1000) and above the mobile quick
+   contact bar (z 90). The panel is a native <dialog>, so it uses the browser
+   top layer and does not depend on page z-index values. Page scrolling is
+   never locked by this stylesheet. */
+
+.gcgw-sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0);
+  white-space: nowrap; border: 0;
+}
+
+.gcgw-chat-launcher {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 950;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 56px;
+  padding: 0 20px 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: #234766;
+  color: #FFFFFF;
+  font: 700 .82rem/1 Inter, system-ui, sans-serif;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 14px 34px rgba(17, 17, 17, .24), 0 3px 10px rgba(17, 17, 17, .14);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity .3s ease, transform .3s ease, visibility .3s, background .2s ease, box-shadow .2s ease;
+}
+.gcgw-chat-launcher.is-ready {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+.gcgw-chat-launcher:hover { background: #1A354D; }
+.gcgw-chat-launcher:focus-visible {
+  outline: 3px solid #E87722;
+  outline-offset: 3px;
+}
+.gcgw-chat-launcher-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+}
+.gcgw-chat-launcher-icon svg { display: block; width: 24px; height: 24px; }
+.gcgw-chat-launcher-icon::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #E87722;
+  box-shadow: 0 0 0 2px #234766;
+}
+
+/* Hide the launcher while the mobile navigation menu, a site dialog or the
+   assistant panel is open. The site header CTA already does the same. */
+body.mm-open .gcgw-chat-launcher,
+body:has(.main-nav.open) .gcgw-chat-launcher,
+body.gcgw-chat-open .gcgw-chat-launcher {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(10px);
+}
+
+/* Panel */
+.gcgw-chat {
+  position: fixed;
+  inset: auto 24px 96px auto;
+  width: 392px;
+  max-width: calc(100vw - 32px);
+  height: min(620px, calc(100dvh - 128px));
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  background: transparent;
+  box-shadow: none;
+  color: #111111;
+  overflow: visible;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  opacity: 0;
+  transform: translateY(14px) scale(.985);
+  transition: opacity .22s ease, transform .22s ease;
+}
+.gcgw-chat.is-open {
+  opacity: 1;
+  transform: none;
+}
+/* dialog-overlay.css (homepage) centres every dialog[open]. Keep the chat
+   panel anchored to its own corner / bottom sheet with higher specificity. */
+dialog.gcgw-chat[open] {
+  position: fixed;
+  inset: auto 24px 96px auto;
+  margin: 0;
+  transform: translateY(14px) scale(.985);
+}
+dialog.gcgw-chat[open].is-open {
+  transform: none;
+}
+.gcgw-chat::backdrop {
+  background: rgba(17, 17, 17, .42);
+  opacity: 0;
+  transition: opacity .22s ease;
+}
+.gcgw-chat.is-open::backdrop { opacity: 1; }
+
+.gcgw-chat-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #FFFFFF;
+  box-shadow: 0 26px 70px rgba(17, 17, 17, .32), 0 6px 18px rgba(17, 17, 17, .16);
+}
+
+.gcgw-chat-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 0 0 auto;
+  padding: 16px 16px 15px 18px;
+  background: linear-gradient(135deg, #234766 0%, #1A354D 100%);
+  color: #FFFFFF;
+}
+.gcgw-chat-head::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: #E87722;
+}
+.gcgw-chat-logo {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  padding: 3px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  overflow: hidden;
+}
+.gcgw-chat-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.gcgw-chat-title {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.gcgw-chat-title h2 {
+  margin: 0;
+  font: 700 1.4rem/1.05 "Barlow Condensed", Impact, sans-serif;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+}
+.gcgw-chat-title p {
+  margin: 4px 0 0;
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #D9E2EA;
+}
+.gcgw-chat-close {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, .3);
+  border-radius: 50%;
+  background: transparent;
+  color: #FFFFFF;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .2s ease;
+}
+.gcgw-chat-close:hover { background: rgba(255, 255, 255, .14); }
+.gcgw-chat-close:focus-visible,
+.gcgw-chat-form button:focus-visible,
+.gcgw-chat-chip:focus-visible,
+.gcgw-chat-action:focus-visible,
+.gcgw-chat-retry:focus-visible {
+  outline: 3px solid #E87722;
+  outline-offset: 2px;
+}
+
+.gcgw-chat-log {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  padding: 18px 16px 8px;
+  background: #F6F6F4;
+  scrollbar-width: thin;
+  scrollbar-color: #B9C2CA transparent;
+}
+.gcgw-chat-log::-webkit-scrollbar { width: 6px; }
+.gcgw-chat-log::-webkit-scrollbar-thumb { background: #B9C2CA; border-radius: 999px; }
+
+.gcgw-chat-msg {
+  width: fit-content;
+  max-width: 88%;
+  margin: 0 0 10px;
+  padding: 11px 14px;
+  border-radius: 14px;
+  font-size: .9rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.gcgw-chat-msg.is-bot {
+  background: #FFFFFF;
+  border: 1px solid #E1E5E8;
+  border-bottom-left-radius: 4px;
+  color: #111111;
+}
+.gcgw-chat-msg.is-user {
+  margin-left: auto;
+  background: #234766;
+  border-bottom-right-radius: 4px;
+  color: #FFFFFF;
+}
+.gcgw-chat-msg.is-error {
+  background: #FFF4EC;
+  border-color: #F0C7A8;
+}
+
+.gcgw-chat-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 12px;
+}
+.gcgw-chat-chip {
+  padding: 9px 13px;
+  border: 1px solid #234766;
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: #234766;
+  font: 600 .79rem/1.25 Inter, system-ui, sans-serif;
+  text-align: left;
+  cursor: pointer;
+  transition: background .18s ease, color .18s ease;
+}
+.gcgw-chat-chip:hover { background: #234766; color: #FFFFFF; }
+
+.gcgw-chat-typing {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0 0 10px;
+  padding: 12px 15px;
+  border: 1px solid #E1E5E8;
+  border-radius: 14px;
+  border-bottom-left-radius: 4px;
+  background: #FFFFFF;
+}
+.gcgw-chat-typing span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #234766;
+  opacity: .35;
+  animation: gcgw-chat-dot 1.1s ease-in-out infinite;
+}
+.gcgw-chat-typing span:nth-child(2) { animation-delay: .15s; }
+.gcgw-chat-typing span:nth-child(3) { animation-delay: .3s; }
+@keyframes gcgw-chat-dot {
+  0%, 60%, 100% { opacity: .3; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-3px); }
+}
+.gcgw-chat-typing small {
+  margin-left: 6px;
+  font-size: .74rem;
+  color: #555555;
+}
+
+.gcgw-chat-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 2px 0 12px;
+}
+.gcgw-chat-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border: 1px solid #234766;
+  border-radius: 999px;
+  background: #234766;
+  color: #FFFFFF;
+  font: 700 .76rem/1 Inter, system-ui, sans-serif;
+  letter-spacing: .03em;
+  text-decoration: none;
+  transition: background .18s ease;
+}
+.gcgw-chat-action.is-outline {
+  background: #FFFFFF;
+  color: #234766;
+}
+.gcgw-chat-action:hover { background: #1A354D; color: #FFFFFF; }
+
+.gcgw-chat-retry {
+  margin-left: 8px;
+  padding: 4px 10px;
+  border: 1px solid #234766;
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: #234766;
+  font: 700 .74rem/1.2 Inter, system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.gcgw-chat-status {
+  min-height: 0;
+  padding: 0 16px;
+  font-size: .74rem;
+  line-height: 1.35;
+  color: #555555;
+}
+.gcgw-chat-status:not(:empty) {
+  padding-top: 8px;
+  padding-bottom: 6px;
+  border-top: 1px solid #ECEEEF;
+}
+
+.gcgw-chat-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 10px 12px;
+  border-top: 1px solid #E4E7E9;
+  background: #FFFFFF;
+}
+.gcgw-chat-form textarea {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+  min-height: 44px;
+  max-height: 120px;
+  margin: 0;
+  padding: 11px 12px;
+  border: 1px solid #C7CED4;
+  border-radius: 12px;
+  background: #FFFFFF;
+  color: #111111;
+  font: 400 16px/1.4 Inter, system-ui, sans-serif;
+  resize: none;
+  outline: none;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: #B9C2CA transparent;
+}
+/* Thin scrollbar only when the text passes the max height; no arrow buttons. */
+.gcgw-chat-form textarea::-webkit-scrollbar { width: 6px; }
+.gcgw-chat-form textarea::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+.gcgw-chat-form textarea::-webkit-scrollbar-thumb { background: #B9C2CA; border-radius: 999px; }
+.gcgw-chat-form textarea::-webkit-scrollbar-track { background: transparent; }
+.gcgw-chat-form textarea::placeholder { color: #6B7780; }
+.gcgw-chat-form textarea:focus {
+  border-color: #234766;
+  box-shadow: 0 0 0 3px rgba(35, 71, 102, .16);
+}
+.gcgw-chat-form button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #234766;
+  color: #FFFFFF;
+  cursor: pointer;
+  transition: background .18s ease, opacity .18s ease;
+}
+.gcgw-chat-form button:hover { background: #1A354D; }
+.gcgw-chat-form button:disabled { opacity: .45; cursor: not-allowed; }
+.gcgw-chat-form button svg { display: block; width: 19px; height: 19px; }
+
+.gcgw-chat-note {
+  margin: 0;
+  padding: 0 16px calc(9px + env(safe-area-inset-bottom));
+  background: #FFFFFF;
+  color: #5A6670;
+  font-size: .68rem;
+  line-height: 1.35;
+  text-align: center;
+}
+
+@media (max-width: 767px) {
+  .gcgw-chat-launcher {
+    right: 14px;
+    bottom: calc(92px + env(safe-area-inset-bottom));
+    width: 54px;
+    height: 54px;
+    padding: 0;
+    justify-content: center;
+    gap: 0;
+  }
+  .gcgw-chat-launcher .gcgw-chat-launcher-label {
+    position: absolute;
+    width: 1px; height: 1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 640px) {
+  .gcgw-chat {
+    inset: auto 0 var(--gcgw-kb, 0px) 0;
+    width: 100%;
+    max-width: none;
+    height: min(88dvh, calc(100dvh - var(--gcgw-kb, 0px) - 8px));
+    max-height: calc(100dvh - var(--gcgw-kb, 0px) - 8px);
+    border-radius: 18px 18px 0 0;
+    transform: translateY(26px);
+  }
+  dialog.gcgw-chat[open] {
+    inset: auto 0 var(--gcgw-kb, 0px) 0;
+    transform: translateY(26px);
+  }
+  dialog.gcgw-chat[open].is-open { transform: none; }
+  .gcgw-chat-shell { border-radius: 18px 18px 0 0; }
+  .gcgw-chat-head { padding: 14px 14px 13px 16px; }
+  .gcgw-chat-note { padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gcgw-chat-launcher,
+  .gcgw-chat,
+  .gcgw-chat::backdrop,
+  .gcgw-chat-typing span {
+    transition: none !important;
+    animation: none !important;
+  }
+  .gcgw-chat-launcher { transform: none; }
+  .gcgw-chat,
+  dialog.gcgw-chat[open] { transform: none; }
+}

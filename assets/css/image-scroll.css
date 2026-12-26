@@ -1,0 +1,43 @@
+/* Site-wide vertical scrolling from directly over images.
+   overflow:clip keeps identical visual clipping without creating a scroll
+   container that can consume wheel/touch gestures; overflow:hidden remains as
+   a fallback for older browsers. */
+
+img {
+  -webkit-user-drag: none;
+  user-drag: none;
+  user-select: none;
+  touch-action: pan-y pinch-zoom;
+}
+
+.hero,
+.hero-media,
+#projects-grid .location-cover,
+.person-photo,
+.exec-photo,
+.info-card,
+.page-projects [data-project-grid] > .info-card,
+.location-cover,
+.gallery-tile-media,
+.gallery-strip,
+.gallery-strip img,
+.portrait-card,
+.portrait-card .portrait {
+  overflow: hidden;
+  overflow: clip;
+}
+
+/* Horizontal rails: horizontal swipe stays in the rail, vertical gestures
+   always chain to normal page scrolling. */
+#projects-grid,
+.project-locations,
+.gallery-rail,
+.filter-bar,
+.dashboard-tabs,
+.admin-tabs,
+.carousel-track,
+.location-gallery-strip {
+  overscroll-behavior-x: contain;
+  overscroll-behavior-y: auto;
+  touch-action: pan-x pan-y pinch-zoom;
+}

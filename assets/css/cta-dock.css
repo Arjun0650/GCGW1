@@ -19,13 +19,6 @@ body:has(.main-nav.open) .site-head { z-index: 200; }
 .service-index li h3 a::after { content: ""; position: absolute; inset: 0; }
 
 .nav-cta-slot { display: inline-block; flex: 0 0 auto; }
-.mm-cta-slot {
-  display: none;
-  flex: 1 1 auto;
-  height: 36px;
-  max-width: 150px;
-  margin: 0 8px;
-}
 
 .cta-float {
   position: fixed;
@@ -52,11 +45,71 @@ body:has(.main-nav.open) .site-head { z-index: 200; }
   50% { transform: translateY(-4px); }
 }
 
+/* Mobile swap (mobile only; desktop docking is untouched).
+   Top of page: the primary button is a pill at bottom-centre and the
+   Call / Discuss bar waits below the screen edge.
+   Scrolled past 50px (body.scrolled): the pill rises and fades while the
+   Call / Discuss bar enters from the bottom. */
 @media (max-width: 767px) {
-  .mm-cta-slot { display: block; }
-  body.cta-docking .mm-brand small { display: none; }
+  .cta-float {
+    left: 50%;
+    top: auto;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    width: min(320px, calc(100vw - 40px));
+    height: 56px;
+    margin: 0;
+    border-radius: 999px;
+    font-size: 14px;
+    letter-spacing: .08em;
+    box-shadow: 0 12px 32px rgba(17, 17, 17, .28), 0 2px 8px rgba(17, 17, 17, .14);
+    transform: translate(-50%, 0);
+    opacity: 1;
+    visibility: visible;
+    animation: none;
+    will-change: transform, opacity;
+    transition: transform .6s cubic-bezier(.34, 1.56, .64, 1), opacity .4s ease, visibility 0s linear 0s;
+  }
+  body.scrolled .cta-float {
+    transform: translate(-50%, -150px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform .6s cubic-bezier(.34, 1.56, .64, 1), opacity .4s ease, visibility 0s linear .4s;
+  }
+
+  .mobile-cta {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: stretch;
+    position: fixed;
+    top: auto;
+    right: auto;
+    left: 50%;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    width: min(360px, calc(100vw - 24px));
+    margin: 0;
+    padding: 8px !important;
+    grid-template-columns: none !important;
+    z-index: 10000;
+    transform: translate(-50%, calc(100% + 30px));
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    animation: none !important;
+    transition: transform .5s ease, opacity .3s ease, visibility .3s;
+  }
+  .mobile-cta .cta-call { flex: .9 1 0; }
+  .mobile-cta .cta-discuss { flex: 1.3 1 0; }
+  body.scrolled .mobile-cta {
+    transform: translate(-50%, 0);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+  body.mm-open .mobile-cta { display: none !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .cta-float.is-floating { animation: none; }
+  .cta-float, .mobile-cta { transition: none !important; }
 }

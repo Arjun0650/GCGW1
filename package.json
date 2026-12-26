@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test tests/*.test.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "dev": "node tools/local-server.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.57.4"

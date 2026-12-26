@@ -1,6 +1,9 @@
-/* Moves the existing header "FREE SITE INSPECTION" anchor into a fixed layer
-   and interpolates its position/size between the hero and its header slot
-   based on scroll position (0–300px), using requestAnimationFrame. */
+/* Moves the existing header "FREE SITE INSPECTION" anchor into a fixed layer.
+   Desktop: interpolates its position/size between the hero and its header slot
+   based on scroll position (0–300px), using requestAnimationFrame.
+   Mobile (<= 767px): CSS runs a coordinated bottom swap — the primary button
+   sits bottom-centre, then rises and fades while the Call / Discuss bar enters
+   once the page is scrolled past 50px. */
 (() => {
   const cta = document.querySelector('.site-head .nav-cta');
   const heroImg = document.querySelector('.hero-media img');
@@ -16,35 +19,41 @@
   cta.classList.add('cta-float');
   document.body.appendChild(cta);
 
-  const mmHeader = document.querySelector('.mm-header');
-  const hamburger = mmHeader?.querySelector('.mm-hamburger');
-  const mmSlot = document.createElement('span');
-  mmSlot.className = 'mm-cta-slot';
-  mmSlot.setAttribute('aria-hidden', 'true');
-  if (hamburger) mmHeader.insertBefore(mmSlot, hamburger);
-
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const lerp = (a, b, t) => a + (b - a) * t;
   let queued = false;
   let lastRun = 0;
+  let mode = '';
 
   function update() {
     lastRun = performance.now();
     const isMobile = window.innerWidth <= 767;
     const scroll = window.scrollY || window.pageYOffset || 0;
-    const docking = isMobile && scroll > 0;
-    document.body.classList.toggle('cta-docking', docking);
 
-    const activeSlot = isMobile ? mmSlot : slot;
-    const slotRect = activeSlot.getBoundingClientRect();
+    if (isMobile) {
+      // Mobile: positions and the swap state come from cta-dock.css.
+      if (mode !== 'mobile') cta.removeAttribute('style');
+      mode = 'mobile';
+      document.body.classList.remove('cta-docking');
+      document.body.classList.toggle('scrolled', scroll > 50);
+      cta.classList.remove('is-floating');
+      return;
+    }
+
+    // Desktop: hero-to-header docking (unchanged behaviour).
+    if (mode !== 'desktop') document.body.classList.remove('scrolled');
+    mode = 'desktop';
+    document.body.classList.remove('cta-docking');
+
+    const slotRect = slot.getBoundingClientRect();
     if (!slotRect.width || !slotRect.height) return;
     const imgRect = heroImg.getBoundingClientRect();
 
     let t = Math.max(0, Math.min(1, scroll / 300));
     if (reduced.matches) t = scroll >= 150 ? 1 : 0;
 
-    const startW = isMobile ? Math.min(320, imgRect.width - 40) : 420;
-    const startH = isMobile ? 56 : 72;
+    const startW = 420;
+    const startH = 72;
     const startLeft = imgRect.left + (imgRect.width - startW) / 2;
     const startTop = imgRect.bottom - 30 - startH;
 
@@ -53,7 +62,7 @@
     cta.style.width = lerp(startW, slotRect.width, t) + 'px';
     cta.style.height = lerp(startH, slotRect.height, t) + 'px';
     cta.style.borderRadius = lerp(999, 4, t) + 'px';
-    cta.style.fontSize = lerp(isMobile ? 14 : 15, isMobile ? 9 : 11.5, t) + 'px';
+    cta.style.fontSize = lerp(15, 11.5, t) + 'px';
     cta.style.letterSpacing = lerp(0.08, 0.04, t) + 'em';
     cta.style.boxShadow = t < 0.02
       ? '0 12px 32px rgba(17, 17, 17, .28), 0 2px 8px rgba(17, 17, 17, .14)'
